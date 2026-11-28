@@ -2,7 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 body {
@@ -55,8 +55,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 10px 60px;
-    background: linear-gradient(90deg, #0f5ab5, #123d82);
-    box-shadow: 0 4px 15px rgba(15, 90, 181, 0.25);
+    background-color: #0f5ab5;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -91,7 +90,6 @@ body {
 .nav-links a:hover {
     background: rgba(255, 255, 255, 0.35);
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
 .nav-menu {
@@ -119,7 +117,6 @@ body {
     text-align: center;
     background: #ffffff;
     border-radius: 25px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
 .hero-text h1 {
@@ -147,7 +144,6 @@ body {
     gap: 70px;
     background: #ffffff;
     border-radius: 25px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
 .about-image {
@@ -160,14 +156,12 @@ body {
     max-width: 90%;
     height: auto;
     border-radius: 20px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
     border: 3px solid #e8eefc;
     transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .about-image a:hover img {
     transform: scale(1.06);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
 }
 
 .about-text {
@@ -210,7 +204,6 @@ body {
 .account-button:hover {
     background: rgba(255, 255, 255, 0.35);
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
 .account-icon {
@@ -227,7 +220,6 @@ body {
     right: 0;
     background: #ffffff;
     border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(15, 90, 181, 0.2);
     padding: 20px;
     width: 280px;
     z-index: 1000;
@@ -264,7 +256,7 @@ body {
 
 .auth-form button {
     padding: 10px;
-    background: linear-gradient(135deg, #0f5ab5, #123d82);
+    background-color: #0f5ab5;
     color: white;
     border: none;
     border-radius: 20px;
@@ -275,7 +267,6 @@ body {
 
 .auth-form button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(15, 90, 181, 0.3);
 }
 
 .toggle-link {
@@ -301,7 +292,6 @@ body {
     padding: 60px;
     background: #ffffff;
     border-radius: 25px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
 /* Calculators Page Specific */
@@ -331,7 +321,7 @@ h2 {
 }
 
 .calc-button {
-    background: linear-gradient(45deg, #1a73e8, #2a85ff);
+    background-color: #1a73e8;
     color: white;
     border: none;
     padding: 18px 25px;
@@ -343,13 +333,11 @@ h2 {
     transition: all 0.4s ease;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 5px 15px rgba(26, 115, 232, 0.4);
 }
 
 .calc-button:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(26, 115, 232, 0.5);
-    background: linear-gradient(45deg, #185abc, #1a73e8);
+    background-color: #185abc;
 }
 
 .calc-button::before {
@@ -442,8 +430,7 @@ body.calculators-page {
     padding: clamp(42px, 8vw, 88px) 28px;
     border: 1px solid #e3ecf7;
     border-radius: 24px;
-    background: linear-gradient(135deg, #f3f8ff 0%, #fff 58%, #edf5ff 100%);
-    box-shadow: 0 12px 32px rgba(27, 67, 117, 0.07);
+    background-color: #f3f8ff;
 }
 
 .hero-text {
@@ -489,7 +476,6 @@ body.calculators-page {
     border-radius: 10px;
     background: #185b9d;
     color: #fff;
-    box-shadow: 0 5px 14px rgba(24, 91, 157, 0.16);
 }
 
 .primary-link:hover {
@@ -556,19 +542,16 @@ body.calculators-page {
     gap: clamp(28px, 6vw, 72px);
     border: 1px solid #e3ecf7;
     border-radius: 24px;
-    box-shadow: 0 12px 32px rgba(27, 67, 117, 0.07);
 }
 
 .about-image a img {
     max-width: min(100%, 410px);
     border: 1px solid #e3ecf7;
     border-radius: 14px;
-    box-shadow: 0 8px 22px rgba(27, 67, 117, 0.1);
 }
 
 .about-image a:hover img {
     transform: none;
-    box-shadow: 0 8px 22px rgba(27, 67, 117, 0.1);
 }
 
 .about-text h2 {
@@ -602,7 +585,6 @@ body.calculators-page {
         gap: 8px;
         padding: 14px 20px;
         background: #123d68;
-        box-shadow: 0 8px 14px rgba(27, 67, 117, 0.12);
     }
 
     .nav-links.is-open a {
@@ -616,7 +598,6 @@ body.calculators-page .container {
     padding: clamp(24px, 5vw, 52px);
     border: 1px solid #e3ecf7;
     border-radius: 20px;
-    box-shadow: 0 12px 32px rgba(27, 67, 117, 0.07);
 }
 
 body.calculators-page h1 {
@@ -646,7 +627,6 @@ body.calculators-page .calc-button {
     background: #f7fbff;
     color: #20466c;
     text-decoration: none;
-    box-shadow: none;
     transition: background-color 140ms ease, border-color 140ms ease;
 }
 
@@ -654,7 +634,6 @@ body.calculators-page .calc-button:hover {
     transform: none;
     border-color: #9ab8d5;
     background: #edf5ff;
-    box-shadow: none;
 }
 
 body.calculators-page .calc-button::before {
@@ -726,7 +705,6 @@ html[data-theme="dark"] body :is(
     background-color: #182334 !important;
     color: #e4ecf5 !important;
     border-color: #34445a !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
 html[data-theme="dark"] body .hero {
@@ -842,7 +820,6 @@ html[data-theme="dark"] body :is(.axis-label, .point-label, .term-label, .label)
     border-color: #d5e2ef;
     background: #fff;
     color: #185b9d;
-    box-shadow: 0 3px 9px rgba(27, 67, 117, 0.06);
 }
 
 .calculator-toolbar .theme-toggle:hover {
@@ -853,7 +830,6 @@ html[data-theme="dark"] .calculator-toolbar .theme-toggle {
     border-color: #465a72;
     background: #202e41;
     color: #91c5ff;
-    box-shadow: none;
 }
 
 @media (max-width: 760px) {
@@ -866,7 +842,7 @@ html[data-theme="dark"] .calculator-toolbar .theme-toggle {
 
 html body,
 html body * {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -942,16 +918,16 @@ html[data-theme="light"] {
 html[data-theme="light"] body {
     background-color: var(--page);
     color: var(--text);
-    font-family: "Avenir Next", Avenir, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 html[data-theme="light"] body * {
-    font-family: "Avenir Next", Avenir, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 html[data-theme="light"] body :is(h1, h2, h3, h4) {
     color: var(--accent);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     letter-spacing: -0.025em;
 }
 
@@ -963,7 +939,6 @@ html[data-theme="light"] body :is(
     .table-container
 ) {
     border-color: var(--border);
-    box-shadow: 0 12px 32px rgba(111, 63, 37, 0.08);
 }
 
 html[data-theme="light"] body :is(.container, .calculator, .section, .demo-section, .about, .hero, .highlight) {
@@ -990,7 +965,6 @@ html[data-theme="light"] body :is(button:not(.steps-btn):not(.method-tab), .calc
     background: var(--accent);
     color: #fff;
     font-weight: 700;
-    box-shadow: 0 5px 14px rgba(173, 72, 47, 0.16);
 }
 
 html[data-theme="light"] body :is(button:not(.steps-btn):not(.method-tab), .calc-button, .primary-link):hover {
@@ -1002,11 +976,11 @@ html[data-theme="light"] body :is(a, .steps-btn, .text-link, .toggle-link) {
 }
 
 html[data-theme="light"] body :is(.navbar, .nav-links.is-open) {
-    background: linear-gradient(110deg, #963c29, #bd6540);
+    background-color: #963c29;
 }
 
 html[data-theme="light"] body .hero {
-    background: linear-gradient(135deg, #fff2e4 0%, #fffdfa 58%, #f9e9d8 100%);
+    background-color: #fff2e4;
 }
 
 html[data-theme="light"] body .primary-link {
@@ -1068,16 +1042,16 @@ html[data-theme="dark"] {
 html[data-theme="dark"] body {
     background-color: var(--page) !important;
     color: var(--text) !important;
-    font-family: "Avenir Next", Avenir, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 html[data-theme="dark"] body :is(h1, h2, h3, h4) {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     letter-spacing: -0.025em;
 }
 
 html[data-theme="dark"] body * {
-    font-family: "Avenir Next", Avenir, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 html[data-theme="dark"] body :is(
@@ -1099,7 +1073,6 @@ html[data-theme="dark"] body :is(
     background-color: var(--surface) !important;
     color: var(--text) !important;
     border-color: var(--border) !important;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
 }
 
 html[data-theme="dark"] body :is(.formula, .result, .steps, .proof, .info-box, .legend, .tab, .tab-button, .method-tab, .method-box, .method-content, .special-case) {
@@ -1125,7 +1098,6 @@ html[data-theme="dark"] body :is(button:not(.steps-btn):not(.method-tab), .calc-
     background: #a8432c !important;
     color: #fff !important;
     font-weight: 700;
-    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
 }
 
 html[data-theme="dark"] body :is(button:not(.steps-btn):not(.method-tab), .calc-button, .primary-link):hover {
@@ -1141,11 +1113,11 @@ html[data-theme="dark"] body :is(.primary-link, .primary-link *, .theme-toggle, 
 }
 
 html[data-theme="dark"] body :is(.navbar, .nav-links.is-open) {
-    background: linear-gradient(110deg, #241813, #3b251c) !important;
+    background-color: #241813;
 }
 
 html[data-theme="dark"] body .hero {
-    background: linear-gradient(135deg, #302119 0%, #261e19 58%, #38251b 100%) !important;
+    background-color: #302119;
 }
 
 html[data-theme="dark"] body :is(.alert-success, .alert-warning, .alert-info, .consistent, .inconsistent, .dependent, .highlight, .removed) {
@@ -1217,7 +1189,7 @@ html[data-theme="dark"] body :is(.back-home, .calculator-toolbar .theme-toggle) 
 .calculator-toolbar .theme-toggle {
     min-height: 44px;
     border-radius: 12px;
-    font-family: "Avenir Next", Avenir, ui-rounded, system-ui, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 .chapter-tools {
@@ -1434,7 +1406,7 @@ html[data-theme="dark"] body .calculator-toolbar .theme-select {
 html[data-theme="light"] .hero-text h1 {
     max-width: 760px;
     color: #703b2d !important;
-    font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: clamp(2.35rem, 5vw, 3.65rem);
     font-weight: 500;
     letter-spacing: -0.055em;
@@ -1445,7 +1417,7 @@ html[data-theme="light"] .hero-text h1 {
 html[data-theme="dark"] .hero-text h1 {
     max-width: 760px;
     color: #f5e8dc !important;
-    font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: clamp(2.35rem, 5vw, 3.65rem);
     font-weight: 500;
     letter-spacing: -0.055em;
@@ -1566,7 +1538,7 @@ html[data-theme="dark"][data-palette="abstract"] {
 html[data-theme] body {
     background: var(--page) !important;
     color: var(--text) !important;
-    font-family: "Avenir Next", Avenir, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 html[data-theme] body * {
@@ -1614,7 +1586,7 @@ html[data-theme] body :is(.navbar, .nav-links.is-open) {
 }
 
 html[data-theme] body .hero {
-    background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%) !important;
+    background-color: var(--accent-soft);
 }
 
 html[data-theme][data-palette] body :is(h1, h2, h3, h4, h5, h6, .eyebrow, .highlight-icon) {
@@ -1767,7 +1739,7 @@ html[data-theme="dark"] body :is(.midpoint, .intersection) {
 
 .hero-text h1 {
     max-width: 760px;
-    font-family: "Bodoni 72", Didot, "Times New Roman", Georgia, serif !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: clamp(2.7rem, 6vw, 4.8rem) !important;
     font-weight: 300 !important;
     letter-spacing: -0.025em !important;
@@ -1971,7 +1943,6 @@ html[data-theme] body :is(a, button, input, select, textarea) {
     border-radius: 16px;
     background: var(--surface);
     color: var(--text);
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
 }
 
 .settings-panel[hidden] {
@@ -2065,7 +2036,6 @@ html[data-theme][data-palette] body .settings-mode-group button[aria-pressed="fa
     border: 1px solid var(--border);
     border-radius: 24px;
     background: var(--surface);
-    box-shadow: 0 12px 32px rgba(111, 63, 37, 0.08);
 }
 
 .grade-textbook-copy {
@@ -2117,7 +2087,6 @@ html[data-theme][data-palette] body .settings-mode-group button[aria-pressed="fa
     width: min(100%, 300px);
     height: auto;
     border-radius: 14px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
 }
 
 .grade-textbook-cover-label {
@@ -2180,8 +2149,7 @@ html[data-theme][data-palette] body .settings-mode-group button[aria-pressed="fa
     padding: clamp(20px, 4vw, 32px);
     border: 1px solid var(--border);
     border-radius: 22px;
-    background: linear-gradient(135deg, var(--surface-raised), var(--surface));
-    box-shadow: 0 10px 28px rgba(111, 63, 37, 0.08);
+    background-color: var(--surface-raised);
 }
 
 .daily-challenge-mark {
@@ -2277,9 +2245,15 @@ html[data-theme][data-palette] body .settings-mode-group button[aria-pressed="fa
 }
 
 html[data-theme] body .hero-text h1 {
-    font-family: "Bodoni 72", Didot, "Times New Roman", Georgia, serif !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: clamp(2.7rem, 6vw, 4.8rem) !important;
     font-weight: 300 !important;
     letter-spacing: -0.025em !important;
     line-height: 1.03 !important;
+}
+
+html body *,
+html body *::before,
+html body *::after {
+    transition-property: transform, opacity !important;
 }

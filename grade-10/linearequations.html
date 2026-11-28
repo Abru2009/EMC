@@ -9,7 +9,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         }
         body {
             background: #f9fbfc;
@@ -23,7 +23,6 @@
             padding: 40px;
             background: #ffffff;
             border-radius: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
         }
         h1 {
             text-align: center;
@@ -54,7 +53,6 @@
             background: #f9fbfc;
             padding: 20px;
             border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(15, 90, 181, 0.1);
         }
         .input-group {
             display: flex;
@@ -104,7 +102,7 @@
             border-color: #0f5ab5;
         }
         button {
-            background: linear-gradient(45deg, #1a73e8, #2a85ff);
+            background-color: #1a73e8;
             color: white;
             border: none;
             padding: 10px 15px;
@@ -115,13 +113,11 @@
             transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(26, 115, 232, 0.4);
             width: 100%;
         }
         button:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(26, 115, 232, 0.5);
-            background: linear-gradient(45deg, #185abc, #1a73e8);
+            background-color: #185abc;
         }
         button::before {
             content: '';
@@ -185,16 +181,14 @@
             background: #d1e0ff;
         }
         .tab.active {
-            background: linear-gradient(45deg, #1a73e8, #2a85ff);
+            background-color: #1a73e8;
             color: white;
-            box-shadow: 0 5px 15px rgba(26, 115, 232, 0.4);
         }
         .tabcontent {
             display: none;
             padding: 20px;
             border-radius: 0 0 10px 10px;
             background: #f9fbfc;
-            box-shadow: 0 4px 15px rgba(15, 90, 181, 0.1);
         }
         .graph-container {
             margin-top: 20px;

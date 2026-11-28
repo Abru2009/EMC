@@ -9,7 +9,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         }
 
         body {
@@ -26,7 +26,6 @@
             background: #ffffff;
             padding: 60px;
             border-radius: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
         }
 
         h1 {
@@ -60,7 +59,7 @@
         }
 
         button {
-            background: linear-gradient(45deg, #1a73e8, #2a85ff);
+            background-color: #1a73e8;
             color: white;
             border: none;
             padding: 10px 15px;
@@ -71,14 +70,12 @@
             transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(26, 115, 232, 0.4);
             margin: 5px;
         }
 
         button:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(26, 115, 232, 0.5);
-            background: linear-gradient(45deg, #185abc, #1a73e8);
+            background-color: #185abc;
         }
 
         button::before {
@@ -181,7 +178,7 @@
         }
 
         .delete-btn {
-            background: linear-gradient(45deg, #ff6b6b, #ff8787);
+            background-color: #ff6b6b;
             color: white;
             font-size: 18px;
             padding: 5px 10px;
@@ -189,14 +186,12 @@
             cursor: pointer;
             border: none;
             border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
             transition: all 0.4s ease;
         }
 
         .delete-btn:hover {
-            background: linear-gradient(45deg, #e55a5a, #ff6b6b);
+            background-color: #e55a5a;
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
         }
 
         .delete-btn::before {
@@ -236,7 +231,6 @@
             padding: 20px;
             background: #f9fbfc;
             border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(15, 90, 181, 0.1);
         }
 
         .mmm-container h2 {
@@ -269,19 +263,17 @@
             padding: 10px 20px;
             margin: 10px;
             font-size: 16px;
-            background: linear-gradient(45deg, #1a73e8, #2a85ff);
+            background-color: #1a73e8;
             color: white;
             border: none;
             border-radius: 10px;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(26, 115, 232, 0.4);
             transition: all 0.4s ease;
         }
 
         .mmm-container button:hover {
-            background: linear-gradient(45deg, #185abc, #1a73e8);
+            background-color: #185abc;
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(26, 115, 232, 0.5);
         }
 
         .mmm-container button::before {
@@ -351,7 +343,7 @@
         <h1>Statistics Calculator</h1>
         <div class="input-section">
             <button onclick="addRow()">Add Class Interval</button>
-            <button onclick="clearTable()" style="background: linear-gradient(45deg, #6c757d, #8a9299);">Clear All</button>
+            <button onclick="clearTable()" style="background-color: #6c757d;">Clear All</button>
         </div>
 
         <table id="dataTable">
