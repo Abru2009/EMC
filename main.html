@@ -4,14 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Math Calculators</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="theme.css">
-    <script src="theme.js" defer></script>
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/app.js" defer></script>
 </head>
 <body>
     <div class="content-wrapper" id="contentWrapper">
         <nav class="navbar">
-            <div class="logo-container"><img src="data/logo.png" alt="EMC" class="logo"></div>
+            <div class="logo-container"><img src="data/logo.webp" alt="EMC" class="logo" width="60" height="60"></div>
             <div class="nav-links" id="primaryNavigation">
                 <a href="main.html" aria-current="page">Home</a>
                 <a href="calculators.html">Calculators</a>
@@ -62,21 +61,21 @@
             <section class="grade-textbook" aria-labelledby="textbookTitle">
                 <div class="grade-textbook-image" data-grade-view="10" hidden>
                     <a href="https://ncert.nic.in/textbook.php?jemh1=1-15" target="_blank" rel="noopener noreferrer">
-                        <img src="data/ncert-grade10-textbook.png" alt="NCERT Grade 10 Mathematics textbook cover">
+                        <img src="data/ncert-grade10-textbook.webp" alt="NCERT Grade 10 Mathematics textbook cover" width="341" height="480" loading="lazy">
                     </a>
                 </div>
                 <div class="grade-textbook-image" data-grade-view="11" hidden>
                     <a href="https://ncert.nic.in/textbook.php?kemh1=0-16" target="_blank" rel="noopener noreferrer">
-                        <img data-src="data/ncert-grade11-textbook.png" alt="NCERT Grade 11 Mathematics textbook cover">
+                        <img data-src="data/ncert-grade11-textbook.webp" alt="NCERT Grade 11 Mathematics textbook cover" width="331" height="480" loading="lazy">
                     </a>
                 </div>
                 <div class="grade-textbook-image" data-grade-view="12" hidden>
                     <a href="https://ncert.nic.in/textbook.php?lemh1=0-13" target="_blank" rel="noopener noreferrer">
-                        <img data-src="data/ncert-grade12-textbook-part1.png" alt="NCERT Grade 12 Mathematics textbook Part I cover">
+                        <img data-src="data/ncert-grade12-textbook-part1.webp" alt="NCERT Grade 12 Mathematics textbook Part I cover" width="331" height="480" loading="lazy">
                         <span class="grade-textbook-cover-label">Grade 12 Mathematics · Part I</span>
                     </a>
                     <a href="https://ncert.nic.in/textbook.php?lemh1=0-13" target="_blank" rel="noopener noreferrer">
-                        <img data-src="data/ncert-grade12-textbook-part2.png" alt="NCERT Grade 12 Mathematics textbook Part II cover">
+                        <img data-src="data/ncert-grade12-textbook-part2.webp" alt="NCERT Grade 12 Mathematics textbook Part II cover" width="332" height="480" loading="lazy">
                         <span class="grade-textbook-cover-label">Grade 12 Mathematics · Part II</span>
                     </a>
                 </div>
@@ -91,28 +90,6 @@
         </main>
     </div>
 
-    <script>
-        document.getElementById('menuButton').addEventListener('click', function () {
-            const links = document.getElementById('primaryNavigation');
-            const isOpen = links.classList.toggle('is-open');
-            this.setAttribute('aria-expanded', String(isOpen));
-        });
-    </script>
-    <script>
-        document.querySelectorAll('.grade-textbook-image img').forEach(image => {
-            const wrapper = image.closest('.grade-textbook-image');
-            const updateImage = loaded => {
-                image.dataset.imageReady = String(loaded);
-                const images = [...wrapper.querySelectorAll('img')];
-                const allImagesReady = images.every(item => item.dataset.imageReady === 'true');
-                wrapper.dataset.imageReady = String(allImagesReady);
-                wrapper.hidden = !allImagesReady || wrapper.dataset.gradeView !== document.documentElement.dataset.grade;
-                wrapper.setAttribute('aria-hidden', String(wrapper.hidden));
-            };
-            image.addEventListener('load', () => updateImage(true));
-            image.addEventListener('error', () => updateImage(false));
-            if (image.getAttribute('src') && image.complete) updateImage(image.naturalWidth > 0);
-        });
-    </script>
+    <script src="assets/chapters/main.js" defer></script>
 </body>
 </html>

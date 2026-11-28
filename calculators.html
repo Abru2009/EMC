@@ -4,13 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Math Calculators</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="theme.css">
-    <script src="theme.js" defer></script>
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/app.js" defer></script>
 </head>
 <body class="calculators-page">
     <nav class="navbar">
-        <div class="logo-container"><img src="data/logo.png" alt="EMC" class="logo"></div>
+        <div class="logo-container"><img src="data/logo.webp" alt="EMC" class="logo" width="60" height="60"></div>
         <div class="nav-links" id="primaryNavigation">
             <a href="main.html">Home</a>
             <a href="calculators.html" aria-current="page">Calculators</a>
@@ -95,13 +94,5 @@
             <a class="grade-textbook-link" href="https://ncert.nic.in/textbook.php?lemh1=0-13" target="_blank" rel="noopener noreferrer">Open the NCERT Grade 12 textbook ↗</a>
         </section>
     </main>
-
-    <script>
-        document.getElementById('menuButton').addEventListener('click', function () {
-            const links = document.getElementById('primaryNavigation');
-            const isOpen = links.classList.toggle('is-open');
-            this.setAttribute('aria-expanded', String(isOpen));
-        });
-    </script>
 </body>
 </html>
