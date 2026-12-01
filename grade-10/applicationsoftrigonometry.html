@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Solve Grade 10 heights-and-distances questions using angle of elevation and tangent, with a labeled diagram and worked steps.">
+    <meta name="theme-color" content="#963c29">
+    <title>Applications of Trigonometry • Grade 10</title>
+    <link rel="icon" href="../data/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/app.js" defer></script>
+    <script src="../assets/chapters/grade-10/applications-of-trigonometry.js" defer></script>
+</head>
+<body class="grade-tools-page" data-grade-page="10">
+    <nav class="navbar" aria-label="Main navigation">
+        <a class="back-home" href="../calculators.html#grade-10">← Grade 10 chapters</a>
+        <div class="nav-links" id="primaryNavigation">
+            <a href="../main.html">Home</a>
+            <a href="../calculators.html" aria-current="page">Calculators</a>
+            <a href="../credits.html">Credits</a>
+        </div>
+        <div class="nav-menu"><button id="menuButton" type="button" aria-label="Toggle navigation" aria-controls="primaryNavigation" aria-expanded="false">☰</button></div>
+    </nav>
+    <main class="grade-tools-shell">
+        <p class="eyebrow">CBSE • NCERT • GRADE 10</p>
+        <h1>Applications of Trigonometry</h1>
+        <p class="grade-tools-intro">Model a right triangle to find the height of an object from its horizontal distance and angle of elevation. Assumes level ground and no observer-height offset.</p>
+        <form class="grade-tool-form" id="heightForm">
+            <div class="grade-tool-field"><label for="distance">Horizontal distance (m)</label><input id="distance" name="distance" type="number" min="0.01" step="any" inputmode="decimal" value="20" required></div>
+            <div class="grade-tool-field"><label for="angle">Angle of elevation (degrees)</label><input id="angle" name="angle" type="number" min="0.01" max="89.99" step="any" inputmode="decimal" value="30" required></div>
+            <div class="grade-tool-form-actions">
+                <button class="grade-tool-submit" type="submit">Calculate height</button>
+                <button class="grade-tool-secondary" type="button" id="heightExample">Worked example</button>
+            </div>
+        </form>
+        <section class="grade-tool-output" id="heightOutput" aria-live="polite">Enter the horizontal distance and angle to calculate height.</section>
+        <figure class="height-diagram">
+            <svg id="heightVisual" viewBox="0 0 360 200" role="img" aria-labelledby="heightSvgTitle heightSvgDesc">
+                <title id="heightSvgTitle">Angle of elevation diagram</title>
+                <desc id="heightSvgDesc">A right triangle shows the horizontal distance to a building, its height, and the angle from the ground.</desc>
+                <path d="M40 170H300V45" fill="none" stroke="#315c7d" stroke-width="3"/>
+                <path d="M286 170V156H300" fill="none" stroke="#315c7d" stroke-width="2"/>
+                <path d="M40 170L300 45" fill="none" stroke="#bd6540" stroke-width="3"/>
+                <path d="M75 170A35 35 0 0 0 71 155" fill="none" stroke="#bd6540" stroke-width="2"/>
+                <text id="distanceLabel" x="150" y="192">distance</text><text id="heightLabel" x="307" y="110">height</text><text id="angleLabel" x="77" y="162">θ</text>
+            </svg>
+            <figcaption class="height-alternative">Text alternative: the object's height is opposite the marked angle; the horizontal distance is adjacent, so tan(θ) = height ÷ distance.</figcaption>
+        </figure>
+    </main>
+</body>
+</html>
