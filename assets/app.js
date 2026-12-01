@@ -93,6 +93,13 @@
         document.querySelectorAll('.grade-select').forEach(select => {
             select.value = grade;
         });
+        document.querySelectorAll('[data-grade-tab]').forEach(button => {
+            button.setAttribute('aria-pressed', String(button.dataset.gradeTab === grade));
+        });
+        document.querySelectorAll('.quick-theme-toggle').forEach(button => {
+            button.setAttribute('aria-label', `Switch to ${mode === 'dark' ? 'light' : 'dark'} mode`);
+            button.textContent = mode === 'dark' ? '☀ Light' : '☾ Dark';
+        });
 
         updateGradeContent();
         window.dispatchEvent(new Event('emc-preferences-change'));
@@ -240,6 +247,16 @@
         } else {
             document.body.prepend(controls);
         }
+
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'quick-theme-toggle';
+        themeToggle.type = 'button';
+        themeToggle.addEventListener('click', () => {
+            mode = mode === 'dark' ? 'light' : 'dark';
+            write(keys.mode, mode);
+            applyPreferences();
+        });
+        controls.prepend(themeToggle);
         applyPreferences();
     }
 
@@ -332,6 +349,96 @@
         });
     }
 
+    function decorateChapterCards() {
+        const symbols = [
+            ['quad', 'x²'], ['line', '↗'], ['coord', '⌖'], ['stat', '▥'],
+            ['prob', '◉'], ['circle', '◌'], ['triangle', '△'], ['surface', '⬡'],
+            ['trig', '∠'], ['sequence', '⋯'], ['arithmetic', 'Σ'], ['matrix', '▦'],
+            ['integral', '∫'], ['derivative', 'ƒ′'], ['vector', '→'], ['set', '∪']
+        ];
+        document.querySelectorAll('[data-grade-section] .calc-button').forEach((link, index) => {
+            if (link.dataset.decorated) return;
+            const title = link.textContent.trim();
+            const normalized = title.toLowerCase();
+            const symbol = symbols.find(([word]) => normalized.includes(word))?.[1] || '＋';
+            link.dataset.decorated = 'true';
+            link.dataset.search = title.toLocaleLowerCase();
+            link.replaceChildren();
+            const icon = document.createElement('span');
+            icon.className = 'chapter-card-icon';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = symbol;
+            const content = document.createElement('span');
+            content.className = 'chapter-card-content';
+            const name = document.createElement('span');
+            name.className = 'chapter-card-name';
+            name.textContent = title;
+            const tag = document.createElement('span');
+            tag.className = 'chapter-card-tag';
+            tag.textContent = 'Formula · Practice';
+            const number = document.createElement('span');
+            number.className = 'chapter-card-number';
+            number.textContent = `CH ${String(index + 1).padStart(2, '0')}`;
+            content.append(name, tag);
+            link.append(icon, content, number);
+            link.addEventListener('click', () => rememberChapter(link));
+        });
+    }
+
+    function rememberChapter(link) {
+        const key = 'emc-recent-chapters';
+        const item = { href: link.getAttribute('href'), title: link.querySelector('.chapter-card-name')?.textContent || link.textContent.trim() };
+        let recent = [];
+        try {
+            recent = JSON.parse(localStorage.getItem(key) || '[]');
+            if (!Array.isArray(recent)) recent = [];
+        } catch (error) {
+            console.warn('Recently used calculators could not be read.', error);
+        }
+        recent = [item, ...recent.filter(entry => entry.href !== item.href)].slice(0, 4);
+        try {
+            localStorage.setItem(key, JSON.stringify(recent));
+        } catch (error) {
+            console.warn('Recently used calculators could not be saved.', error);
+        }
+    }
+
+    function renderRecentlyUsed() {
+        const section = document.getElementById('recentlyUsed');
+        const list = section?.querySelector('.recently-used-list');
+        if (!section || !list) return;
+        let recent = [];
+        try {
+            recent = JSON.parse(localStorage.getItem('emc-recent-chapters') || '[]');
+            if (!Array.isArray(recent)) recent = [];
+        } catch (error) {
+            console.warn('Recently used calculators could not be read.', error);
+        }
+        list.replaceChildren();
+        recent.forEach(item => {
+            if (!item || typeof item.href !== 'string' || typeof item.title !== 'string') return;
+            const link = document.createElement('a');
+            link.className = 'recent-card';
+            link.href = item.href;
+            link.textContent = item.title;
+            list.append(link);
+        });
+        section.hidden = recent.length === 0;
+    }
+
+    function bindGradeTabs() {
+        document.querySelectorAll('[data-grade-tab]').forEach(button => {
+            button.addEventListener('click', () => {
+                grade = button.dataset.gradeTab;
+                write(keys.grade, grade);
+                applyPreferences();
+                if (location.hash !== `#grade-${grade}`) location.hash = `grade-${grade}`;
+            });
+        });
+        decorateChapterCards();
+        renderRecentlyUsed();
+    }
+
     function bindNavigation() {
         const button = document.getElementById('menuButton');
         const links = document.getElementById('primaryNavigation');
@@ -348,11 +455,13 @@
             addSettings();
             bindSearch();
             bindNavigation();
+            bindGradeTabs();
         }, { once: true });
     } else {
         addSettings();
         bindSearch();
         bindNavigation();
+        bindGradeTabs();
     }
 
     window.addEventListener('storage', event => {

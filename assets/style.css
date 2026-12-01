@@ -2257,3 +2257,273 @@ html body *::before,
 html body *::after {
     transition-property: transform, opacity !important;
 }
+
+:root {
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --radius-card: 16px;
+    --radius-control: 12px;
+    --type-body: 1rem;
+    --type-small: 0.875rem;
+}
+
+.calculator-library {
+    width: min(100% - 32px, 1120px);
+    margin: 32px auto 64px !important;
+    padding: clamp(20px, 4vw, 40px) !important;
+}
+
+.calculator-library > .eyebrow,
+.calculator-library > h1,
+.calculator-library > .grade-library-intro {
+    text-align: left;
+}
+
+.calculator-library > h1 {
+    margin: 4px 0 8px;
+    color: var(--text);
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.12;
+}
+
+.calculator-library .grade-library-intro {
+    max-width: 62ch;
+    margin: 0 0 var(--space-6);
+    color: var(--muted);
+    font-size: var(--type-body);
+}
+
+.grade-tabs {
+    display: flex;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-6);
+}
+
+.grade-tab {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.grade-tab[aria-pressed="true"] {
+    border-color: #963c29;
+    background: #963c29;
+    color: #fff;
+}
+
+.grade-tab:focus-visible,
+.quick-theme-toggle:focus-visible,
+.recent-card:focus-visible {
+    outline: 3px solid #bd6540;
+    outline-offset: 3px;
+}
+
+.recently-used {
+    margin: 0 0 var(--space-6);
+}
+
+.recently-used h2 {
+    margin: 0 0 var(--space-2);
+    color: var(--text);
+    font-size: 1.1rem;
+}
+
+.recently-used-list {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding: 2px 2px 8px;
+}
+
+.recent-card {
+    display: flex;
+    flex: 0 0 auto;
+    min-height: 44px;
+    align-items: center;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.chapter-tools {
+    max-width: none;
+    margin: 0 0 var(--space-6);
+}
+
+.chapter-tools input {
+    min-height: 48px;
+    border-radius: var(--radius-control);
+}
+
+.grade-library-section {
+    margin-top: var(--space-6);
+}
+
+.grade-library-section[hidden] {
+    display: none !important;
+}
+
+body.calculators-page .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+    gap: var(--space-3);
+    margin: 0;
+}
+
+body.calculators-page .calc-button {
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    min-width: 0;
+    min-height: 104px;
+    align-items: center;
+    justify-content: initial;
+    gap: 0 var(--space-3);
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    color: var(--text);
+    text-align: left;
+    text-decoration: none;
+}
+
+body.calculators-page .calc-button:hover {
+    transform: translateY(-2px);
+    border-color: #bd6540;
+    background: var(--surface-raised);
+}
+
+body.calculators-page .calc-button::before {
+    display: none;
+}
+
+.chapter-card-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    grid-row: 1 / 3;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--surface-raised);
+    color: #963c29;
+    font-size: 1.25rem;
+    font-weight: 750;
+}
+
+.chapter-card-content {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.chapter-card-name {
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.chapter-card-tag {
+    color: var(--muted);
+    font-size: var(--type-small);
+}
+
+.chapter-card-number {
+    grid-column: 2;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.quick-theme-toggle {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+html[data-theme="dark"] .grade-tab[aria-pressed="true"] {
+    border-color: #f0a27d;
+    background: #f0a27d;
+    color: #241813;
+}
+
+html[data-theme="dark"] .chapter-card-icon {
+    background: #38251c;
+    color: #ffc09d;
+}
+
+html[data-theme="dark"] body.calculators-page .calc-button:hover {
+    border-color: #f0a27d;
+    background: #202e41;
+}
+
+@media (max-width: 760px) {
+    .calculator-library {
+        width: min(100% - 20px, 1120px);
+        margin: 16px auto 40px !important;
+        padding: 20px 14px !important;
+    }
+
+    .grade-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grade-tab {
+        padding-inline: 8px;
+    }
+
+    .chapter-tools {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .chapter-tools p {
+        text-align: left;
+    }
+
+    body.calculators-page .chapters-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    }
+
+    .navbar .settings-controls {
+        right: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .navbar {
+        padding-inline: 12px;
+    }
+
+    .navbar .quick-theme-toggle {
+        padding-inline: 8px;
+        font-size: 0.875rem;
+    }
+
+    body.calculators-page .chapters-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

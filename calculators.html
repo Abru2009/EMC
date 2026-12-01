@@ -22,15 +22,24 @@
         <p class="eyebrow">CBSE • NCERT • GRADES 10–12</p>
         <h1 data-grade-headline>Grade 10 Mathematics</h1>
         <p class="grade-library-intro" data-grade-description>Explore focused NCERT calculators, organized by chapter.</p>
+        <div class="grade-tabs" role="group" aria-label="Choose a grade">
+            <button type="button" class="grade-tab" data-grade-tab="10" aria-pressed="true">Grade 10</button>
+            <button type="button" class="grade-tab" data-grade-tab="11" aria-pressed="false">Grade 11</button>
+            <button type="button" class="grade-tab" data-grade-tab="12" aria-pressed="false">Grade 12</button>
+        </div>
+        <section class="recently-used" id="recentlyUsed" aria-labelledby="recentlyUsedTitle" hidden>
+            <h2 id="recentlyUsedTitle">Recently used</h2>
+            <div class="recently-used-list"></div>
+        </section>
         <div class="chapter-tools">
             <label class="visually-hidden" for="chapterSearch">Search chapters</label>
-            <input id="chapterSearch" type="search" placeholder="Search chapters..." autocomplete="off" aria-controls="chapterGrid">
+            <input id="chapterSearch" type="search" placeholder="Search chapters..." autocomplete="off" aria-controls="grade-10">
             <p id="chapterCount" aria-live="polite">Calculators available</p>
         </div>
         <p id="noChapters" class="no-chapters" hidden>No chapters match your search. Try another topic.</p>
 
         <section class="grade-library-section" data-grade-section="10" id="grade-10">
-            <h2>Grade 10 chapters</h2>
+            <h2 class="visually-hidden">Grade 10 chapters</h2>
             <div class="chapters-grid" id="chapterGrid">
                 <a class="calc-button" href="grade-10/realnumbers.html">Real Numbers</a>
                 <a class="calc-button" href="grade-10/polynomials.html">Polynomials</a>
@@ -52,7 +61,7 @@
         </section>
 
         <section class="grade-library-section" data-grade-section="11" id="grade-11">
-            <h2>Grade 11 chapters</h2>
+            <h2 class="visually-hidden">Grade 11 chapters</h2>
             <div class="chapters-grid">
                 <a class="calc-button" href="grade-11/sets.html">Sets</a>
                 <a class="calc-button" href="grade-11/relations-functions.html">Relations and Functions</a>
@@ -75,7 +84,7 @@
         </section>
 
         <section class="grade-library-section" data-grade-section="12" id="grade-12">
-            <h2>Grade 12 chapters</h2>
+            <h2 class="visually-hidden">Grade 12 chapters</h2>
             <div class="chapters-grid">
                 <a class="calc-button" href="grade-12/relations-functions.html">Relations and Functions</a>
                 <a class="calc-button" href="grade-12/inverse-trigonometric-functions.html">Inverse Trigonometric Functions</a>
