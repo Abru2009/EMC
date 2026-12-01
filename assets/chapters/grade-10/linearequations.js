@@ -1,3 +1,10 @@
+function readFiniteInputs(ids) {
+    const fields = ids.map(id => document.getElementById(id));
+    if (fields.some(field => !field || field.value.trim() === '')) return null;
+    const values = fields.map(field => Number(field.value));
+    return values.every(value => Number.isFinite(value) && Math.abs(value) <= 1e100) ? values : null;
+}
+
 document.getElementById('algebraicTab').addEventListener('click', function() {
             openTab('algebraicContent', this);
         });
@@ -20,15 +27,23 @@ document.getElementById('algebraicTab').addEventListener('click', function() {
         }
         
         document.getElementById('calculateAlgebraic').addEventListener('click', function() {
-            const a1 = parseFloat(document.getElementById('a1').value) || 0;
-            const b1 = parseFloat(document.getElementById('b1').value) || 0;
-            const c1 = parseFloat(document.getElementById('c1').value) || 0;
-            const a2 = parseFloat(document.getElementById('a2').value) || 0;
-            const b2 = parseFloat(document.getElementById('b2').value) || 0;
-            const c2 = parseFloat(document.getElementById('c2').value) || 0;
+            const coefficients = readFiniteInputs(['a1', 'b1', 'c1', 'a2', 'b2', 'c2']);
+            if (!coefficients) {
+                document.getElementById('solution').textContent = 'Enter a finite coefficient within the supported range in every field.';
+                document.getElementById('algebraicSteps').textContent = '';
+                document.getElementById('algebraicResult').style.display = 'block';
+                return;
+            }
+            const [a1, b1, c1, a2, b2, c2] = coefficients;
             const method = document.getElementById('method').value;
             
             const determinant = a1 * b2 - a2 * b1;
+            if (!Number.isFinite(determinant)) {
+                document.getElementById('solution').textContent = 'These coefficients are too large to calculate safely.';
+                document.getElementById('algebraicSteps').textContent = '';
+                document.getElementById('algebraicResult').style.display = 'block';
+                return;
+            }
             
             if (determinant === 0) {
                 const ratioA = a1 === 0 && a2 === 0 ? Infinity : a1 === 0 ? NaN : a2 / a1;
@@ -121,7 +136,7 @@ document.getElementById('algebraicTab').addEventListener('click', function() {
                         steps += `<p>Error: Cannot eliminate variables effectively with given coefficients.</p>`;
                     }
                 }
-                if (isNaN(x) || isNaN(y)) {
+                if (!Number.isFinite(x) || !Number.isFinite(y)) {
                     document.getElementById('solution').textContent = "Error in calculation. Check coefficients.";
                 } else {
                     document.getElementById('solution').textContent = `Solution: x = ${x.toFixed(4)}, y = ${y.toFixed(4)}`;
@@ -142,20 +157,22 @@ document.getElementById('algebraicTab').addEventListener('click', function() {
         });
         
         function updateGraph() {
-            const a1 = parseFloat(document.getElementById('g_a1').value) || 0;
-            const b1 = parseFloat(document.getElementById('g_b1').value) || 0;
-            const c1 = parseFloat(document.getElementById('g_c1').value) || 0;
-            const a2 = parseFloat(document.getElementById('g_a2').value) || 0;
-            const b2 = parseFloat(document.getElementById('g_b2').value) || 0;
-            const c2 = parseFloat(document.getElementById('g_c2').value) || 0;
-            
-            if (![a1, b1, c1, a2, b2, c2].every(Number.isFinite)) {
-                document.getElementById('graphSolution').textContent = "Invalid input. Please enter finite numbers.";
+            const coefficients = readFiniteInputs(['g_a1', 'g_b1', 'g_c1', 'g_a2', 'g_b2', 'g_c2']);
+            if (!coefficients) {
+                document.getElementById('graphSolution').textContent = 'Enter a finite coefficient within the supported range in every field.';
+                document.getElementById('graph').replaceChildren();
                 document.getElementById('graphicalResult').style.display = 'block';
                 return;
             }
+            const [a1, b1, c1, a2, b2, c2] = coefficients;
             
             const determinant = a1 * b2 - a2 * b1;
+            if (!Number.isFinite(determinant)) {
+                document.getElementById('graphSolution').textContent = 'These coefficients are too large to calculate safely.';
+                document.getElementById('graph').replaceChildren();
+                document.getElementById('graphicalResult').style.display = 'block';
+                return;
+            }
             let x, y, solutionText;
             
             if (determinant === 0) {
@@ -354,14 +371,26 @@ document.getElementById('algebraicTab').addEventListener('click', function() {
         }
         
         document.getElementById('checkConsistency').addEventListener('click', function() {
-            const a1 = parseFloat(document.getElementById('c_a1').value) || 0;
-            const b1 = parseFloat(document.getElementById('c_b1').value) || 0;
-            const c1 = parseFloat(document.getElementById('c_c1').value) || 0;
-            const a2 = parseFloat(document.getElementById('c_a2').value) || 0;
-            const b2 = parseFloat(document.getElementById('c_b2').value) || 0;
-            const c2 = parseFloat(document.getElementById('c_c2').value) || 0;
+            const coefficients = readFiniteInputs(['c_a1', 'c_b1', 'c_c1', 'c_a2', 'c_b2', 'c_c2']);
+            if (!coefficients) {
+                document.getElementById('consistencyStatus').textContent = 'Enter a finite coefficient within the supported range in every field.';
+                document.getElementById('consistencySteps').textContent = '';
+                document.getElementById('ratioAnalysis').textContent = '';
+                document.getElementById('consistencyGraph').replaceChildren();
+                document.getElementById('consistencyResult').style.display = 'block';
+                return;
+            }
+            const [a1, b1, c1, a2, b2, c2] = coefficients;
             
             const det = a1 * b2 - a2 * b1;
+            if (!Number.isFinite(det)) {
+                document.getElementById('consistencyStatus').textContent = 'These coefficients are too large to calculate safely.';
+                document.getElementById('consistencySteps').textContent = '';
+                document.getElementById('ratioAnalysis').textContent = '';
+                document.getElementById('consistencyGraph').replaceChildren();
+                document.getElementById('consistencyResult').style.display = 'block';
+                return;
+            }
             let stepsHTML = "<h4>Analysis Steps:</h4>";
             stepsHTML += `<p>Step 1: Identify the system of equations.</p>`;
             stepsHTML += `<p>Equation 1: ${a1}x + ${b1}y = ${c1}</p>`;
@@ -379,6 +408,11 @@ document.getElementById('algebraicTab').addEventListener('click', function() {
                 stepsHTML += `<p>Step 3: Since the determinant is not zero (${det}), the system has a unique solution.</p>`;
                 const x = (c1 * b2 - c2 * b1) / det;
                 const y = (a1 * c2 - a2 * c1) / det;
+                if (!Number.isFinite(x) || !Number.isFinite(y)) {
+                    document.getElementById('consistencyStatus').textContent = 'The intersection is outside the supported numeric range.';
+                    document.getElementById('consistencyResult').style.display = 'block';
+                    return;
+                }
                 stepsHTML += `<p>The solution is x = ${x.toFixed(4)}, y = ${y.toFixed(4)}</p>`;
                 statusHTML = "Consistent System (Unique Solution)";
                 consistencyClass = "consistent";
@@ -432,16 +466,12 @@ document.getElementById('algebraicTab').addEventListener('click', function() {
         });
         
         function updateConsistencyGraph() {
-            const a1 = parseFloat(document.getElementById('c_a1').value) || 0;
-            const b1 = parseFloat(document.getElementById('c_b1').value) || 0;
-            const c1 = parseFloat(document.getElementById('c_c1').value) || 0;
-            const a2 = parseFloat(document.getElementById('c_a2').value) || 0;
-            const b2 = parseFloat(document.getElementById('c_b2').value) || 0;
-            const c2 = parseFloat(document.getElementById('c_c2').value) || 0;
-            
-            if (![a1, b1, c1, a2, b2, c2].every(Number.isFinite)) return;
+            const coefficients = readFiniteInputs(['c_a1', 'c_b1', 'c_c1', 'c_a2', 'c_b2', 'c_c2']);
+            if (!coefficients) return;
+            const [a1, b1, c1, a2, b2, c2] = coefficients;
             
             const det = a1 * b2 - a2 * b1;
+            if (!Number.isFinite(det)) return;
             let intersectX = null, intersectY = null;
             if (det !== 0) {
                 intersectX = (c1 * b2 - c2 * b1) / det;

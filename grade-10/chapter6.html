@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/app.js" defer></script>
     <link rel="stylesheet" href="../assets/grade-calculators.css">
+    <meta name="description" content="Similar Triangles Calculator for Grade 10: explore NCERT mathematics ideas, formulas and worked calculations on EMC.">
+    <meta name="theme-color" content="#963c29">
+    <link rel="icon" href="../data/favicon.svg" type="image/svg+xml">
 </head>
 <body class="grade-tools-page" data-grade-page="10">
     <a class="back-home" href="../calculators.html#grade-10">← Grade 10 chapters</a>
@@ -16,15 +19,24 @@
         <p class="grade-tools-intro">Scale a triangle and compare corresponding sides, perimeters, and areas.</p>
         <p class="grade-tool-formula">For similar triangles, corresponding sides and perimeters have ratio k; their areas have ratio k².</p>
         <form class="grade-tool-form" id="triangleForm">
-            <div class="grade-tool-field"><label for="sideA">First side a</label><input id="sideA" name="sideA" type="number" step="any" value="3"></div>
-            <div class="grade-tool-field"><label for="sideB">Second side b</label><input id="sideB" name="sideB" type="number" step="any" value="4"></div>
-            <div class="grade-tool-field"><label for="sideC">Third side c</label><input id="sideC" name="sideC" type="number" step="any" value="5"></div>
-            <div class="grade-tool-field"><label for="scale">Scale factor k</label><input id="scale" name="scale" type="number" step="any" value="2"></div>
+            <div class="grade-tool-field"><label for="sideA">First side a</label><input id="sideA" name="sideA" type="number" step="any" value="3" inputmode="decimal"></div>
+            <div class="grade-tool-field"><label for="sideB">Second side b</label><input id="sideB" name="sideB" type="number" step="any" value="4" inputmode="decimal"></div>
+            <div class="grade-tool-field"><label for="sideC">Third side c</label><input id="sideC" name="sideC" type="number" step="any" value="5" inputmode="decimal"></div>
+            <div class="grade-tool-field"><label for="scale">Scale factor k</label><input id="scale" name="scale" type="number" step="any" value="2" inputmode="decimal"></div>
             <button class="grade-tool-submit" type="submit">Calculate</button>
         </form>
         <section class="grade-tool-output" id="triangleOutput" aria-live="polite">Enter the side lengths and scale factor, then choose Calculate.</section>
     </main>
 
     <script src="../assets/chapters/grade-10/chapter6.js" defer></script>
+
+    <aside class="board-focus" aria-labelledby="board-focus-title">
+        <h2 id="board-focus-title">Board exam focus</h2>
+        <p><strong>Key formulas:</strong> For similar triangles, corresponding sides are proportional and the ratio of areas is the square of the corresponding-side ratio.</p>
+        <h3>Common mistakes</h3>
+        <ul><li>Match corresponding vertices before writing ratios</li><li>do not use the side ratio as the area ratio</li><li>state the theorem used in a proof.</li></ul>
+        <p><strong>Typical question types:</strong> Apply the Basic Proportionality Theorem, prove triangles similar, or use similarity to find lengths.</p>
+        <p><strong>Question formats:</strong> practise 1-mark concept/formula questions, 2-mark direct applications, 3-mark multi-step working, and 5-mark extended applications or proofs where appropriate. These are formats, not chapter weightage; check the current CBSE sample paper for the session.</p>
+    </aside>
 </body>
 </html>

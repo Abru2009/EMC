@@ -2,7 +2,6 @@
         function drawHistogram(markerValue, markerLabel) {
             const svg = document.getElementById('statistics-histogram');
             const caption = document.getElementById('statistics-caption');
-            const description = document.getElementById('statistics-description');
             const rows = [...document.querySelectorAll('#tableBody tr')].map(row => ({
                 lower: Number(row.querySelector('.class-lower').value),
                 upper: Number(row.querySelector('.class-upper').value),
@@ -23,9 +22,10 @@
                 return node;
             };
             svg.replaceChildren();
+            const descriptionNode = make('desc', { id: 'statistics-description' }, '');
             svg.append(
                 make('title', { id: 'statistics-title' }, 'Grouped frequency histogram'),
-                make('desc', { id: 'statistics-description' }, '')
+                descriptionNode
             );
             rows.forEach(row => {
                 svg.appendChild(make('rect', {
@@ -46,10 +46,24 @@
                 svg.appendChild(make('text', { x: markerX, y: top + 14, 'text-anchor': 'middle' }, `${markerLabel} ${markerValue.toFixed(2)}`));
             }
             const summary = `Histogram for ${rows.length} grouped intervals; frequencies range from zero to ${maxFrequency}.`;
-            description.textContent = summary;
+            descriptionNode.textContent = summary;
             caption.textContent = Number.isFinite(markerValue) && markerValue >= low && markerValue <= high
                 ? `${summary} Dashed line: ${markerLabel.toLowerCase()} ${markerValue.toFixed(2)}.`
                 : summary;
+        }
+
+        function hasValidGroupedData(rows) {
+            let totalFrequency = 0;
+            return [...rows].every(row => {
+                const lower = Number(row.querySelector('.class-lower').value);
+                const upper = Number(row.querySelector('.class-upper').value);
+                const frequency = Number(row.querySelector('.frequency').value);
+                totalFrequency += frequency;
+                return Number.isFinite(lower) && Number.isFinite(upper)
+                    && Math.abs(lower) <= 1e100 && Math.abs(upper) <= 1e100
+                    && upper > lower && Number.isSafeInteger(frequency) && frequency >= 0
+                    && Number.isSafeInteger(totalFrequency);
+            }) && totalFrequency > 0;
         }
 
         function addRow() {
@@ -57,10 +71,10 @@
             const newRow = document.createElement('tr');
             newRow.innerHTML = `
                 <td>
-                    <input type="number" class="class-lower" placeholder="Lower" required step="any"> - 
-                    <input type="number" class="class-upper" placeholder="Upper" required step="any">
+                    <input type="number" inputmode="decimal" class="class-lower" placeholder="Lower bound" required step="any">
+                    <input type="number" inputmode="decimal" class="class-upper" placeholder="Upper bound" required step="any">
                 </td>
-                <td><input type="number" class="frequency" placeholder="Frequency" required step="any"></td>
+                <td><input type="number" inputmode="numeric" class="frequency" placeholder="Frequency" required step="1"></td>
                 <td><span class="midpoint">-</span></td>
                 <td><span class="di">-</span></td>
                 <td><span class="ui">-</span></td>
@@ -158,6 +172,11 @@
                         return;
                     }
 
+                    if (!hasValidGroupedData(rows)) {
+                        document.getElementById('errorMessage').textContent = 'Use finite class limits within ±1e100, with upper limits greater than lower limits, and non-negative whole-number frequencies with a positive total.';
+                        return;
+                    }
+
                     const midpoints = [];
                     let sum_fi = 0, sum_fi_xi = 0, sum_fi_di = 0, sum_fi_ui = 0;
                     const classWidths = [];
@@ -178,6 +197,10 @@
                         sum_fi_xi += frequency * mid;
                     });
 
+                    if (!Number.isFinite(sum_fi) || sum_fi <= 0 || [...rows].some(row => !Number.isSafeInteger(Number(row.querySelector('.frequency').value)) || Number(row.querySelector('.frequency').value) < 0)) {
+                        document.getElementById('errorMessage').textContent = 'Frequencies must be non-negative whole numbers with a total greater than zero.';
+                        return;
+                    }
                     const firstWidth = classWidths[0];
                     const allWidthsEqual = classWidths.every(width => Math.abs(width - firstWidth) < 0.001);
                     if (!allWidthsEqual) {
@@ -271,6 +294,11 @@
                         return;
                     }
 
+                    if (!hasValidGroupedData(rows)) {
+                        document.getElementById('errorMessage').textContent = 'Use finite class limits within ±1e100, with upper limits greater than lower limits, and non-negative whole-number frequencies with a positive total.';
+                        return;
+                    }
+
                     const frequencies = [], midpoints = [], classWidths = [];
                     let sum_fi = 0;
 
@@ -290,6 +318,10 @@
                         frequencies.push(frequency);
                     });
 
+                    if (!Number.isFinite(sum_fi) || sum_fi <= 0 || frequencies.some(frequency => !Number.isSafeInteger(frequency) || frequency < 0)) {
+                        document.getElementById('errorMessage').textContent = 'Frequencies must be non-negative whole numbers with a total greater than zero.';
+                        return;
+                    }
                     const firstWidth = classWidths[0];
                     const allWidthsEqual = classWidths.every(width => Math.abs(width - firstWidth) < 0.001);
                     if (!allWidthsEqual) {
@@ -379,6 +411,11 @@
                         return;
                     }
 
+                    if (!hasValidGroupedData(rows)) {
+                        document.getElementById('errorMessage').textContent = 'Use finite class limits within ±1e100, with upper limits greater than lower limits, and non-negative whole-number frequencies with a positive total.';
+                        return;
+                    }
+
                     const frequencies = [], midpoints = [], classWidths = [];
                     let sum_fi = 0;
 
@@ -398,6 +435,10 @@
                         frequencies.push(frequency);
                     });
 
+                    if (!Number.isFinite(sum_fi) || sum_fi <= 0 || frequencies.some(frequency => !Number.isSafeInteger(frequency) || frequency < 0)) {
+                        document.getElementById('errorMessage').textContent = 'Frequencies must be non-negative whole numbers with a total greater than zero.';
+                        return;
+                    }
                     const firstWidth = classWidths[0];
                     const allWidthsEqual = classWidths.every(width => Math.abs(width - firstWidth) < 0.001);
                     if (!allWidthsEqual) {
@@ -422,11 +463,10 @@
                     const denominator = (2 * modalClassFrequency - frequencyBeforeModal - frequencyAfterModal);
                     let mode;
                     if (denominator === 0) {
-                        mode = modalClassLower; // WARN: Possible bug in original code
-                        document.getElementById('errorMessage').textContent = "Warning: Mode calculation has zero denominator. Using lower limit of modal class.";
-                    } else {
-                        mode = modalClassLower + ((modalClassFrequency - frequencyBeforeModal) / denominator) * averageClassWidth;
+                        document.getElementById('errorMessage').textContent = 'The grouped-data mode formula has a zero denominator for these frequencies.';
+                        return;
                     }
+                    mode = modalClassLower + ((modalClassFrequency - frequencyBeforeModal) / denominator) * averageClassWidth;
                     rows[modalClassIndex].classList.add('highlight-row');
 
                     const resultHTML = `

@@ -51,17 +51,22 @@ EMC is a static website built with HTML, CSS, and JavaScript. No package install
 
 3. Visit <http://localhost:8000/main.html>.
 
-## Project map
+## Folder structure
 
-| Path | What you’ll find |
-|:--|:--|
-| `main.html` | Home page, grade settings, and featured textbook section |
-| `calculators.html` | Searchable library of chapter calculators |
-| `grade-10/`, `grade-11/`, `grade-12/` | Grade hubs and calculator pages |
-| `grade-calculators.js` | Shared Grade 11 and 12 calculator logic and visualizations |
-| `styles.css`, `theme.css`, `grade-calculators.css` | Site, theme, and calculator styling |
-| `data/` | Logo and NCERT textbook cover images |
-| `credits.html` | Project credits |
+```text
+.
+├── main.html, calculators.html, credits.html, 404.html
+├── assets/
+│   ├── style.css, app.js
+│   ├── grade-calculators.css, grade-calculators.js
+│   └── chapters/                 # Small scripts for individual calculators
+├── data/                         # SVG favicon, WebP logo and NCERT covers
+├── grade-10/                     # Grade 10 chapter pages
+├── grade-11/                     # Grade 11 chapters and hub
+└── grade-12/                     # Grade 12 chapters and hub
+```
+
+The site is plain HTML, CSS and JavaScript. Serve the repository root as static files; there is no build step or package installation.
 
 ## Tools used
 

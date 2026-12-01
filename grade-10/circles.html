@@ -141,9 +141,12 @@
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/app.js" defer></script>
     <link rel="stylesheet" href="../assets/calculator-ui.css">
+    <meta name="description" content="Interactive Circle Tangent Demonstrations: explore NCERT mathematics ideas, formulas and worked calculations on EMC.">
+    <meta name="theme-color" content="#963c29">
+    <link rel="icon" href="../data/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-    <a class="back-home" href="../main.html"><span aria-hidden="true">←</span> Back to home</a>
+    <a class="back-home" href="../calculators.html#grade-10">← Grade 10 chapters</a>
     <div class="container">
         <h1>Interactive Circle Tangent Demonstrations</h1>
 
@@ -218,11 +221,11 @@ OP ⊥ PQ (i.e., ∠OPQ = 90°).
             <div class="input-group">
                 <div>
                     <label>Distance PT1 (cm)</label>
-                    <input type="number" id="pt1Distance" value="5.29" step="0.1" min="0">
+                    <input type="number" id="pt1Distance" value="5.29" step="0.1" min="0" inputmode="decimal">
                 </div>
                 <div>
                     <label>Distance PT2 (cm)</label>
-                    <input type="number" id="pt2Distance" value="5.29" step="0.1" min="0">
+                    <input type="number" id="pt2Distance" value="5.29" step="0.1" min="0" inputmode="decimal">
                 </div>
             </div>
 
@@ -283,5 +286,14 @@ PT₁ = PT₂.
 
 
     <script src="../assets/chapters/grade-10/circles.js" defer></script>
+
+    <aside class="board-focus" aria-labelledby="board-focus-title">
+        <h2 id="board-focus-title">Board exam focus</h2>
+        <p><strong>Key formulas:</strong> A tangent at a point on a circle is perpendicular to the radius through the point; tangents drawn from an external point have equal lengths.</p>
+        <h3>Common mistakes</h3>
+        <ul><li>Use the radius to the point of contact</li><li>distinguish tangent length from the distance to the centre</li><li>mark the right angle at contact.</li></ul>
+        <p><strong>Typical question types:</strong> Prove a tangent property or calculate tangent lengths using radii and right triangles.</p>
+        <p><strong>Question formats:</strong> practise 1-mark concept/formula questions, 2-mark direct applications, 3-mark multi-step working, and 5-mark extended applications or proofs where appropriate. These are formats, not chapter weightage; check the current CBSE sample paper for the session.</p>
+    </aside>
 </body>
 </html>

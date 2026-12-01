@@ -184,9 +184,12 @@
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/app.js" defer></script>
     <link rel="stylesheet" href="../assets/calculator-ui.css">
+    <meta name="description" content="Combined Probability Calculators: explore NCERT mathematics ideas, formulas and worked calculations on EMC.">
+    <meta name="theme-color" content="#963c29">
+    <link rel="icon" href="../data/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-    <a class="back-home" href="../main.html"><span aria-hidden="true">←</span> Back to home</a>
+    <a class="back-home" href="../calculators.html#grade-10">← Grade 10 chapters</a>
     <!-- Probability Calculator -->
     <div class="section">
         <h2>Probability Calculator</h2>
@@ -194,11 +197,11 @@
         <div class="input-group">
             <div>
                 <p>Favorable Outcomes:</p>
-                <input type="number" id="favorable" min="0" step="any">
+                <input type="number" id="favorable" min="0" step="any" inputmode="decimal">
             </div>
             <div>
                 <p>Total Outcomes:</p>
-                <input type="number" id="total" min="0" step="any">
+                <input type="number" id="total" min="0" step="any" inputmode="decimal">
             </div>
             <div>
                 <p>Probability P(E) (decimal or fraction):</p>
@@ -248,7 +251,7 @@
         </select>
         <select id="coinCalcType" onchange="toggleCoinExtraInput()"></select>
         <div id="coinExtraInput" class="extra-input">
-            <input type="number" id="coinExtraValue" placeholder="Enter number">
+            <input type="number" id="coinExtraValue" placeholder="Enter number" inputmode="decimal">
         </div>
         <button onclick="calculateCoinProbability()">Calculate</button>
         <div id="resultCoin" class="result"></div>
@@ -265,7 +268,7 @@
         </select>
         <select id="diceCalcType" onchange="toggleDiceExtraInput()"></select>
         <div id="diceExtraInput" class="extra-input">
-            <input type="number" id="diceExtraValue" placeholder="Enter value">
+            <input type="number" id="diceExtraValue" placeholder="Enter value" inputmode="decimal">
         </div>
         <button onclick="calculateDiceProbability()">Calculate</button>
         <div id="resultDice" class="result"></div>
@@ -327,5 +330,14 @@
 
 
     <script src="../assets/chapters/grade-10/probability.js" defer></script>
+
+    <aside class="board-focus" aria-labelledby="board-focus-title">
+        <h2 id="board-focus-title">Board exam focus</h2>
+        <p><strong>Key formulas:</strong> For equally likely outcomes, P(E) = favourable outcomes / total outcomes; P(not E) = 1 − P(E).</p>
+        <h3>Common mistakes</h3>
+        <ul><li>Count outcomes, not just favourable categories</li><li>include every equally likely outcome in the sample space</li><li>keep probabilities between 0 and 1.</li></ul>
+        <p><strong>Typical question types:</strong> Count outcomes for coins, dice or cards and find an event or its complement.</p>
+        <p><strong>Question formats:</strong> practise 1-mark concept/formula questions, 2-mark direct applications, 3-mark multi-step working, and 5-mark extended applications or proofs where appropriate. These are formats, not chapter weightage; check the current CBSE sample paper for the session.</p>
+    </aside>
 </body>
 </html>

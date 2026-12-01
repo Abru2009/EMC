@@ -228,9 +228,12 @@
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/app.js" defer></script>
     <link rel="stylesheet" href="../assets/calculator-ui.css">
+    <meta name="description" content="Coordinate Calculators: explore NCERT mathematics ideas, formulas and worked calculations on EMC.">
+    <meta name="theme-color" content="#963c29">
+    <link rel="icon" href="../data/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-    <a class="back-home" href="../main.html"><span aria-hidden="true">←</span> Back to home</a>
+    <a class="back-home" href="../calculators.html#grade-10">← Grade 10 chapters</a>
     <!-- Distance Formula Calculator -->
     <div class="calculator">
         <h1>Distance Formula Calculator</h1>
@@ -248,11 +251,11 @@
                         <div class="coordinates">
                             <div class="coordinate">
                                 <label for="x1">x₁:</label>
-                                <input type="number" id="x1" value="1" step="any">
+                                <input type="number" id="x1" value="1" step="any" inputmode="decimal">
                             </div>
                             <div class="coordinate">
                                 <label for="y1">y₁:</label>
-                                <input type="number" id="y1" value="2" step="any">
+                                <input type="number" id="y1" value="2" step="any" inputmode="decimal">
                             </div>
                         </div>
                     </div>
@@ -262,11 +265,11 @@
                         <div class="coordinates">
                             <div class="coordinate">
                                 <label for="x2">x₂:</label>
-                                <input type="number" id="x2" value="4" step="any">
+                                <input type="number" id="x2" value="4" step="any" inputmode="decimal">
                             </div>
                             <div class="coordinate">
                                 <label for="y2">y₂:</label>
-                                <input type="number" id="y2" value="6" step="any">
+                                <input type="number" id="y2" value="6" step="any" inputmode="decimal">
                             </div>
                         </div>
                     </div>
@@ -306,11 +309,11 @@
                         <div class="coordinates">
                             <div class="coordinate">
                                 <label for="x1Midpoint">x₁:</label>
-                                <input type="number" id="x1Midpoint" value="1" step="any">
+                                <input type="number" id="x1Midpoint" value="1" step="any" inputmode="decimal">
                             </div>
                             <div class="coordinate">
                                 <label for="y1Midpoint">y₁:</label>
-                                <input type="number" id="y1Midpoint" value="2" step="any">
+                                <input type="number" id="y1Midpoint" value="2" step="any" inputmode="decimal">
                             </div>
                         </div>
                     </div>
@@ -320,11 +323,11 @@
                         <div class="coordinates">
                             <div class="coordinate">
                                 <label for="x2Midpoint">x₂:</label>
-                                <input type="number" id="x2Midpoint" value="5" step="any">
+                                <input type="number" id="x2Midpoint" value="5" step="any" inputmode="decimal">
                             </div>
                             <div class="coordinate">
                                 <label for="y2Midpoint">y₂:</label>
-                                <input type="number" id="y2Midpoint" value="6" step="any">
+                                <input type="number" id="y2Midpoint" value="6" step="any" inputmode="decimal">
                             </div>
                         </div>
                     </div>
@@ -365,11 +368,11 @@
                         <div class="coordinates">
                             <div class="coordinate">
                                 <label for="x1Section">x₁:</label>
-                                <input type="number" id="x1Section" value="1" step="any">
+                                <input type="number" id="x1Section" value="1" step="any" inputmode="decimal">
                             </div>
                             <div class="coordinate">
                                 <label for="y1Section">y₁:</label>
-                                <input type="number" id="y1Section" value="2" step="any">
+                                <input type="number" id="y1Section" value="2" step="any" inputmode="decimal">
                             </div>
                         </div>
                     </div>
@@ -379,11 +382,11 @@
                         <div class="coordinates">
                             <div class="coordinate">
                                 <label for="x2Section">x₂:</label>
-                                <input type="number" id="x2Section" value="5" step="any">
+                                <input type="number" id="x2Section" value="5" step="any" inputmode="decimal">
                             </div>
                             <div class="coordinate">
                                 <label for="y2Section">y₂:</label>
-                                <input type="number" id="y2Section" value="6" step="any">
+                                <input type="number" id="y2Section" value="6" step="any" inputmode="decimal">
                             </div>
                         </div>
                     </div>
@@ -394,11 +397,11 @@
                     <div class="ratio-inputs">
                         <div class="ratio-input">
                             <label for="m">m:</label>
-                            <input type="number" id="m" value="2" min="0" step="any">
+                            <input type="number" id="m" value="2" min="0" step="any" inputmode="decimal">
                         </div>
                         <div class="ratio-input">
                             <label for="n">n:</label>
-                            <input type="number" id="n" value="3" min="0" step="any">
+                            <input type="number" id="n" value="3" min="0" step="any" inputmode="decimal">
                         </div>
                     </div>
                 </div>
@@ -408,11 +411,11 @@
                     <div class="coordinates">
                         <div class="coordinate">
                             <label for="xp">x:</label>
-                            <input type="number" id="xp" step="any">
+                            <input type="number" id="xp" step="any" inputmode="decimal">
                         </div>
                         <div class="coordinate">
                             <label for="yp">y:</label>
-                            <input type="number" id="yp" step="any">
+                            <input type="number" id="yp" step="any" inputmode="decimal">
                         </div>
                     </div>
                 </div>
@@ -446,5 +449,14 @@
 
 
     <script src="../assets/chapters/grade-10/coordinategeometry.js" defer></script>
+
+    <aside class="board-focus" aria-labelledby="board-focus-title">
+        <h2 id="board-focus-title">Board exam focus</h2>
+        <p><strong>Key formulas:</strong> Distance = √[(x₂ − x₁)² + (y₂ − y₁)²]; midpoint = ((x₁+x₂)/2, (y₁+y₂)/2); section coordinates use the stated ratio order.</p>
+        <h3>Common mistakes</h3>
+        <ul><li>Subtract coordinates in matching x/y pairs</li><li>follow the internal-division ratio convention</li><li>take the absolute value in the triangle-area formula.</li></ul>
+        <p><strong>Typical question types:</strong> Find distances, midpoints, section points, or the area of a triangle from coordinates.</p>
+        <p><strong>Question formats:</strong> practise 1-mark concept/formula questions, 2-mark direct applications, 3-mark multi-step working, and 5-mark extended applications or proofs where appropriate. These are formats, not chapter weightage; check the current CBSE sample paper for the session.</p>
+    </aside>
 </body>
 </html>

@@ -224,9 +224,12 @@
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/app.js" defer></script>
     <link rel="stylesheet" href="../assets/calculator-ui.css">
+    <meta name="description" content="Quadratic Equation Solver and Root Analyzer: explore NCERT mathematics ideas, formulas and worked calculations on EMC.">
+    <meta name="theme-color" content="#963c29">
+    <link rel="icon" href="../data/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-    <a class="back-home" href="../main.html"><span aria-hidden="true">←</span> Back to home</a>
+    <a class="back-home" href="../calculators.html#grade-10">← Grade 10 chapters</a>
     <div class="container">
         <h1>Quadratic Equation Solver and Root Analyzer</h1>
         <div class="formula">
@@ -237,15 +240,15 @@
             <h2>Enter Coefficients</h2>
             <div class="form-group">
                 <label for="a-input">a:</label>
-                <input id="a-input" type="number" value="1" step="any">
+                <input id="a-input" type="number" value="1" step="any" inputmode="decimal">
             </div>
             <div class="form-group">
                 <label for="b-input">b:</label>
-                <input id="b-input" type="number" value="0" step="any">
+                <input id="b-input" type="number" value="0" step="any" inputmode="decimal">
             </div>
             <div class="form-group">
                 <label for="c-input">c:</label>
-                <input id="c-input" type="number" value="0" step="any">
+                <input id="c-input" type="number" value="0" step="any" inputmode="decimal">
             </div>
             <button id="solve-button" type="button">Solve and Analyze Roots</button>
             <button id="quadratic-example" class="grade-tool-secondary" type="button">Worked example</button>
@@ -300,5 +303,14 @@
 
 
     <script src="../assets/chapters/grade-10/quadraticequations.js" defer></script>
+
+    <aside class="board-focus" aria-labelledby="board-focus-title">
+        <h2 id="board-focus-title">Board exam focus</h2>
+        <p><strong>Key formulas:</strong> x = (−b ± √(b² − 4ac))/(2a); Δ = b² − 4ac determines the nature of real roots.</p>
+        <h3>Common mistakes</h3>
+        <ul><li>Use −b (including its sign)</li><li>keep 2a together in the denominator</li><li>a zero discriminant means one repeated real root.</li></ul>
+        <p><strong>Typical question types:</strong> Classify roots, solve by factorisation/formula, or form an equation from a context.</p>
+        <p><strong>Question formats:</strong> practise 1-mark concept/formula questions, 2-mark direct applications, 3-mark multi-step working, and 5-mark extended applications or proofs where appropriate. These are formats, not chapter weightage; check the current CBSE sample paper for the session.</p>
+    </aside>
 </body>
 </html>

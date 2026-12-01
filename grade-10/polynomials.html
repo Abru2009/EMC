@@ -356,9 +356,12 @@
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/app.js" defer></script>
     <link rel="stylesheet" href="../assets/calculator-ui.css">
+    <meta name="description" content="Polynomial Calculator - Class 10 CBSE: explore NCERT mathematics ideas, formulas and worked calculations on EMC.">
+    <meta name="theme-color" content="#963c29">
+    <link rel="icon" href="../data/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-    <a class="back-home" href="../main.html"><span aria-hidden="true">←</span> Back to home</a>
+    <a class="back-home" href="../calculators.html#grade-10">← Grade 10 chapters</a>
     <div class="container">
         <h1>Polynomial Calculator</h1>
 
@@ -374,9 +377,9 @@
             <div class="calculator">
                 <div class="input-group">
                     <label>Enter coefficients of ax² + bx + c:</label>
-                    <input type="number" id="zero-a" placeholder="a" value="1" step="any">
-                    <input type="number" id="zero-b" placeholder="b" value="0" step="any">
-                    <input type="number" id="zero-c" placeholder="c" value="0" step="any">
+                    <input type="number" id="zero-a" placeholder="a" value="1" step="any" inputmode="decimal">
+                    <input type="number" id="zero-b" placeholder="b" value="0" step="any" inputmode="decimal">
+                    <input type="number" id="zero-c" placeholder="c" value="0" step="any" inputmode="decimal">
                 </div>
                 <div class="polynomial-display" id="zero-polynomial">p(x) = x²</div>
                 <button onclick="findZeroes()">Find Zeroes</button>
@@ -395,9 +398,9 @@
             <div class="calculator">
                 <div class="input-group">
                     <label>Enter coefficients of ax² + bx + c:</label>
-                    <input type="number" id="coef-a" placeholder="a" value="1" step="any">
-                    <input type="number" id="coef-b" placeholder="b" value="0" step="any">
-                    <input type="number" id="coef-c" placeholder="c" value="0" step="any">
+                    <input type="number" id="coef-a" placeholder="a" value="1" step="any" inputmode="decimal">
+                    <input type="number" id="coef-b" placeholder="b" value="0" step="any" inputmode="decimal">
+                    <input type="number" id="coef-c" placeholder="c" value="0" step="any" inputmode="decimal">
                 </div>
                 <div class="polynomial-display" id="coef-polynomial">p(x) = x²</div>
                 <button onclick="checkRelationship()">Verify Relationship</button>
@@ -410,9 +413,9 @@
             <div class="calculator">
                 <div class="input-group">
                     <label>Enter coefficients of ax² + bx + c:</label>
-                    <input type="number" id="factor-a" placeholder="a" value="1" step="any">
-                    <input type="number" id="factor-b" placeholder="b" value="0" step="any">
-                    <input type="number" id="factor-c" placeholder="c" value="0" step="any">
+                    <input type="number" id="factor-a" placeholder="a" value="1" step="any" inputmode="decimal">
+                    <input type="number" id="factor-b" placeholder="b" value="0" step="any" inputmode="decimal">
+                    <input type="number" id="factor-c" placeholder="c" value="0" step="any" inputmode="decimal">
                 </div>
                 <div class="polynomial-display" id="factor-polynomial">p(x) = x²</div>
                 <button onclick="factorizePolynomial()">Factorize</button>
@@ -493,5 +496,14 @@
 
 
     <script src="../assets/chapters/grade-10/polynomials.js" defer></script>
+
+    <aside class="board-focus" aria-labelledby="board-focus-title">
+        <h2 id="board-focus-title">Board exam focus</h2>
+        <p><strong>Key formulas:</strong> For ax² + bx + c with roots α, β: α + β = −b/a and αβ = c/a (a ≠ 0).</p>
+        <h3>Common mistakes</h3>
+        <ul><li>Keep the sign in −b/a</li><li>do not confuse the product with −c/a</li><li>graph zeroes are x-coordinates where the graph meets the x-axis.</li></ul>
+        <p><strong>Typical question types:</strong> Find zeroes, relate zeroes to coefficients, and interpret a polynomial graph.</p>
+        <p><strong>Question formats:</strong> practise 1-mark concept/formula questions, 2-mark direct applications, 3-mark multi-step working, and 5-mark extended applications or proofs where appropriate. These are formats, not chapter weightage; check the current CBSE sample paper for the session.</p>
+    </aside>
 </body>
 </html>

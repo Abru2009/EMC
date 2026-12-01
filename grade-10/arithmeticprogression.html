@@ -270,9 +270,12 @@
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/app.js" defer></script>
     <link rel="stylesheet" href="../assets/calculator-ui.css">
+    <meta name="description" content="Arithmetic Progression Calculator: explore NCERT mathematics ideas, formulas and worked calculations on EMC.">
+    <meta name="theme-color" content="#963c29">
+    <link rel="icon" href="../data/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-    <a class="back-home" href="../main.html"><span aria-hidden="true">←</span> Back to home</a>
+    <a class="back-home" href="../calculators.html#grade-10">← Grade 10 chapters</a>
     <div class="container">
         <h1>Arithmetic Progression Calculator</h1>
 
@@ -306,19 +309,19 @@
                 <div class="input-group">
                     <div class="input-field">
                         <label for="nth-a">First Term (a):</label>
-                        <input type="number" id="nth-a" value="2" step="any">
+                        <input type="number" id="nth-a" value="2" step="any" inputmode="decimal">
                     </div>
                     <div class="input-field">
                         <label for="nth-d">Common Difference (d):</label>
-                        <input type="number" id="nth-d" value="3" step="any">
+                        <input type="number" id="nth-d" value="3" step="any" inputmode="decimal">
                     </div>
                     <div class="input-field">
                         <label for="nth-n">Position (n):</label>
-                        <input type="number" id="nth-n" value="5" min="1" step="1">
+                        <input type="number" id="nth-n" value="5" min="1" step="1" inputmode="numeric">
                     </div>
                     <div class="input-field">
                         <label for="nth-an">nth Term (aₙ):</label>
-                        <input type="number" id="nth-an" step="any" disabled>
+                        <input type="number" id="nth-an" step="any" disabled inputmode="decimal">
                     </div>
                 </div>
 
@@ -356,19 +359,19 @@
                 <div class="input-group">
                     <div class="input-field">
                         <label for="sum-a">First Term (a):</label>
-                        <input type="number" id="sum-a" value="2" step="any">
+                        <input type="number" id="sum-a" value="2" step="any" inputmode="decimal">
                     </div>
                     <div class="input-field">
                         <label for="sum-d">Common Difference (d):</label>
-                        <input type="number" id="sum-d" value="3" step="any">
+                        <input type="number" id="sum-d" value="3" step="any" inputmode="decimal">
                     </div>
                     <div class="input-field">
                         <label for="sum-n">Number of Terms (n):</label>
-                        <input type="number" id="sum-n" value="5" min="1" step="1">
+                        <input type="number" id="sum-n" value="5" min="1" step="1" inputmode="numeric">
                     </div>
                     <div class="input-field">
                         <label for="sum-sn">Sum (Sₙ):</label>
-                        <input type="number" id="sum-sn" step="any" disabled>
+                        <input type="number" id="sum-sn" step="any" disabled inputmode="decimal">
                     </div>
                 </div>
 
@@ -404,11 +407,11 @@
                     <div class="input-group">
                         <div class="input-field">
                             <label for="diff-an">Current Term (aₙ):</label>
-                            <input type="number" id="diff-an" value="8" step="any">
+                            <input type="number" id="diff-an" value="8" step="any" inputmode="decimal">
                         </div>
                         <div class="input-field">
                             <label for="diff-an1">Previous Term (aₙ₋₁):</label>
-                            <input type="number" id="diff-an1" value="5" step="any">
+                            <input type="number" id="diff-an1" value="5" step="any" inputmode="decimal">
                         </div>
                     </div>
                 </div>
@@ -417,15 +420,15 @@
                     <div class="input-group">
                         <div class="input-field">
                             <label for="diff-first">First Term (a):</label>
-                            <input type="number" id="diff-first" value="2" step="any">
+                            <input type="number" id="diff-first" value="2" step="any" inputmode="decimal">
                         </div>
                         <div class="input-field">
                             <label for="diff-nth">nth Term (aₙ):</label>
-                            <input type="number" id="diff-nth" value="14" step="any">
+                            <input type="number" id="diff-nth" value="14" step="any" inputmode="decimal">
                         </div>
                         <div class="input-field">
                             <label for="diff-pos">Position (n):</label>
-                            <input type="number" id="diff-pos" value="5" min="2" step="1">
+                            <input type="number" id="diff-pos" value="5" min="2" step="1" inputmode="numeric">
                         </div>
                     </div>
                 </div>
@@ -449,5 +452,14 @@
 
 
     <script src="../assets/chapters/grade-10/arithmeticprogression.js" defer></script>
+
+    <aside class="board-focus" aria-labelledby="board-focus-title">
+        <h2 id="board-focus-title">Board exam focus</h2>
+        <p><strong>Key formulas:</strong> aₙ = a + (n − 1)d; Sₙ = n/2 [2a + (n − 1)d].</p>
+        <h3>Common mistakes</h3>
+        <ul><li>Use n − 1, not n, for the number of common differences</li><li>preserve a negative common difference</li><li>distinguish the nth term from the sum of n terms.</li></ul>
+        <p><strong>Typical question types:</strong> Find a term, determine n or d, and solve sum or application questions.</p>
+        <p><strong>Question formats:</strong> practise 1-mark concept/formula questions, 2-mark direct applications, 3-mark multi-step working, and 5-mark extended applications or proofs where appropriate. These are formats, not chapter weightage; check the current CBSE sample paper for the session.</p>
+    </aside>
 </body>
 </html>

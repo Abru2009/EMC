@@ -1159,6 +1159,9 @@
         } else {
             input.type = item.type || 'number';
             input.value = item.value;
+            input.inputMode = item.type === 'number' && ['n', 'r', 'size', 'k', 'count'].includes(item.id)
+                ? 'numeric'
+                : 'decimal';
             if (item.placeholder) input.placeholder = item.placeholder;
             if (input.type === 'number') input.step = 'any';
         }

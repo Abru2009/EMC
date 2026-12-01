@@ -305,9 +305,12 @@
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/app.js" defer></script>
     <link rel="stylesheet" href="../assets/calculator-ui.css">
+    <meta name="description" content="Linear Equations Solver and Consistency Checker: explore NCERT mathematics ideas, formulas and worked calculations on EMC.">
+    <meta name="theme-color" content="#963c29">
+    <link rel="icon" href="../data/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-    <a class="back-home" href="../main.html"><span aria-hidden="true">←</span> Back to home</a>
+    <a class="back-home" href="../calculators.html#grade-10">← Grade 10 chapters</a>
     <div class="container">
         <h1>Linear Equations Solver and Consistency Checker</h1>
 
@@ -329,14 +332,14 @@
                 <h3>Enter Linear Equations</h3>
                 <div class="input-group">
                     <div class="equation-input">
-                        <input type="number" id="a1" class="coefficient" value="2" step="any"> x +
-                        <input type="number" id="b1" class="coefficient" value="3" step="any"> y =
-                        <input type="number" id="c1" class="coefficient" value="8" step="any">
+                        <input type="number" id="a1" class="coefficient" value="2" step="any" inputmode="decimal"> x +
+                        <input type="number" id="b1" class="coefficient" value="3" step="any" inputmode="decimal"> y =
+                        <input type="number" id="c1" class="coefficient" value="8" step="any" inputmode="decimal">
                     </div>
                     <div class="equation-input">
-                        <input type="number" id="a2" class="coefficient" value="1" step="any"> x +
-                        <input type="number" id="b2" class="coefficient" value="-1" step="any"> y =
-                        <input type="number" id="c2" class="coefficient" value="1" step="any">
+                        <input type="number" id="a2" class="coefficient" value="1" step="any" inputmode="decimal"> x +
+                        <input type="number" id="b2" class="coefficient" value="-1" step="any" inputmode="decimal"> y =
+                        <input type="number" id="c2" class="coefficient" value="1" step="any" inputmode="decimal">
                     </div>
                 </div>
 
@@ -365,14 +368,14 @@
                 <h3>Enter Linear Equations</h3>
                 <div class="input-group">
                     <div class="equation-input">
-                        <input type="number" id="g_a1" class="coefficient" value="2" step="any"> x +
-                        <input type="number" id="g_b1" class="coefficient" value="3" step="any"> y =
-                        <input type="number" id="g_c1" class="coefficient" value="8" step="any">
+                        <input type="number" id="g_a1" class="coefficient" value="2" step="any" inputmode="decimal"> x +
+                        <input type="number" id="g_b1" class="coefficient" value="3" step="any" inputmode="decimal"> y =
+                        <input type="number" id="g_c1" class="coefficient" value="8" step="any" inputmode="decimal">
                     </div>
                     <div class="equation-input">
-                        <input type="number" id="g_a2" class="coefficient" value="1" step="any"> x +
-                        <input type="number" id="g_b2" class="coefficient" value="-1" step="any"> y =
-                        <input type="number" id="g_c2" class="coefficient" value="1" step="any">
+                        <input type="number" id="g_a2" class="coefficient" value="1" step="any" inputmode="decimal"> x +
+                        <input type="number" id="g_b2" class="coefficient" value="-1" step="any" inputmode="decimal"> y =
+                        <input type="number" id="g_c2" class="coefficient" value="1" step="any" inputmode="decimal">
                     </div>
                 </div>
 
@@ -396,14 +399,14 @@
                 <h3>Enter Linear Equations</h3>
                 <div class="input-group">
                     <div class="equation-input">
-                        <input type="number" id="c_a1" class="coefficient" value="2" step="any"> x +
-                        <input type="number" id="c_b1" class="coefficient" value="3" step="any"> y =
-                        <input type="number" id="c_c1" class="coefficient" value="8" step="any">
+                        <input type="number" id="c_a1" class="coefficient" value="2" step="any" inputmode="decimal"> x +
+                        <input type="number" id="c_b1" class="coefficient" value="3" step="any" inputmode="decimal"> y =
+                        <input type="number" id="c_c1" class="coefficient" value="8" step="any" inputmode="decimal">
                     </div>
                     <div class="equation-input">
-                        <input type="number" id="c_a2" class="coefficient" value="4" step="any"> x +
-                        <input type="number" id="c_b2" class="coefficient" value="6" step="any"> y =
-                        <input type="number" id="c_c2" class="coefficient" value="16" step="any">
+                        <input type="number" id="c_a2" class="coefficient" value="4" step="any" inputmode="decimal"> x +
+                        <input type="number" id="c_b2" class="coefficient" value="6" step="any" inputmode="decimal"> y =
+                        <input type="number" id="c_c2" class="coefficient" value="16" step="any" inputmode="decimal">
                     </div>
                 </div>
 
@@ -430,5 +433,14 @@
 
 
     <script src="../assets/chapters/grade-10/linearequations.js" defer></script>
+
+    <aside class="board-focus" aria-labelledby="board-focus-title">
+        <h2 id="board-focus-title">Board exam focus</h2>
+        <p><strong>Key formulas:</strong> For a₁x + b₁y = c₁ and a₂x + b₂y = c₂, determinant D = a₁b₂ − a₂b₁; D ≠ 0 gives a unique solution.</p>
+        <h3>Common mistakes</h3>
+        <ul><li>Preserve signs when eliminating</li><li>check division by zero before isolating a variable</li><li>verify the ordered pair in both equations.</li></ul>
+        <p><strong>Typical question types:</strong> Solve a pair algebraically, classify consistency, or interpret the intersection of two lines.</p>
+        <p><strong>Question formats:</strong> practise 1-mark concept/formula questions, 2-mark direct applications, 3-mark multi-step working, and 5-mark extended applications or proofs where appropriate. These are formats, not chapter weightage; check the current CBSE sample paper for the session.</p>
+    </aside>
 </body>
 </html>

@@ -164,9 +164,12 @@
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/app.js" defer></script>
     <link rel="stylesheet" href="../assets/calculator-ui.css">
+    <meta name="description" content="Circle Calculator with Steps &amp; Diagrams: explore NCERT mathematics ideas, formulas and worked calculations on EMC.">
+    <meta name="theme-color" content="#963c29">
+    <link rel="icon" href="../data/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-    <a class="back-home" href="../main.html"><span aria-hidden="true">←</span> Back to home</a>
+    <a class="back-home" href="../calculators.html#grade-10">← Grade 10 chapters</a>
     <div class="calculator">
         <h1>Areas Related to Circles Calculator</h1>
 
@@ -184,10 +187,10 @@
             <div class="input-section">
                 <div class="input-group">
                     <label for="radius">Radius (r):</label>
-                    <input type="number" id="radius" step="0.01" min="0" placeholder="e.g., 10">
+                    <input type="number" id="radius" step="0.01" min="0" placeholder="e.g., 10" inputmode="decimal">
 
                     <label for="angle">Angle (θ in degrees):</label>
-                    <input type="number" id="angle" step="0.01" min="0" max="360" placeholder="e.g., 60">
+                    <input type="number" id="angle" step="0.01" min="0" max="360" placeholder="e.g., 60" inputmode="decimal">
 
                     <label for="pi">Value of π:</label>
                     <select id="pi">
@@ -226,5 +229,14 @@
 
     <!-- Removed Cloudflare script as it’s not relevant to the core functionality -->
     <script src="../assets/chapters/grade-10/areasrelatedtocircles.js" defer></script>
+
+    <aside class="board-focus" aria-labelledby="board-focus-title">
+        <h2 id="board-focus-title">Board exam focus</h2>
+        <p><strong>Key formulas:</strong> Sector area = (θ/360°)πr²; arc length = (θ/360°)2πr; segment area = sector area − triangle area.</p>
+        <h3>Common mistakes</h3>
+        <ul><li>Use the angle in degrees in the fraction</li><li>keep square units for area and linear units for arc length</li><li>subtract the triangle for a segment.</li></ul>
+        <p><strong>Typical question types:</strong> Find sector/segment areas, arc length, or the area of a composite plane figure.</p>
+        <p><strong>Question formats:</strong> practise 1-mark concept/formula questions, 2-mark direct applications, 3-mark multi-step working, and 5-mark extended applications or proofs where appropriate. These are formats, not chapter weightage; check the current CBSE sample paper for the session.</p>
+    </aside>
 </body>
 </html>

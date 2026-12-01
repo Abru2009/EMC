@@ -356,32 +356,34 @@
             ['trig', '∠'], ['sequence', '⋯'], ['arithmetic', 'Σ'], ['matrix', '▦'],
             ['integral', '∫'], ['derivative', 'ƒ′'], ['vector', '→'], ['set', '∪']
         ];
-        document.querySelectorAll('[data-grade-section] .calc-button').forEach((link, index) => {
-            if (link.dataset.decorated) return;
-            const title = link.textContent.trim();
-            const normalized = title.toLowerCase();
-            const symbol = symbols.find(([word]) => normalized.includes(word))?.[1] || '＋';
-            link.dataset.decorated = 'true';
-            link.dataset.search = title.toLocaleLowerCase();
-            link.replaceChildren();
-            const icon = document.createElement('span');
-            icon.className = 'chapter-card-icon';
-            icon.setAttribute('aria-hidden', 'true');
-            icon.textContent = symbol;
-            const content = document.createElement('span');
-            content.className = 'chapter-card-content';
-            const name = document.createElement('span');
-            name.className = 'chapter-card-name';
-            name.textContent = title;
-            const tag = document.createElement('span');
-            tag.className = 'chapter-card-tag';
-            tag.textContent = 'Formula · Practice';
-            const number = document.createElement('span');
-            number.className = 'chapter-card-number';
-            number.textContent = `CH ${String(index + 1).padStart(2, '0')}`;
-            content.append(name, tag);
-            link.append(icon, content, number);
-            link.addEventListener('click', () => rememberChapter(link));
+        document.querySelectorAll('[data-grade-section]').forEach(section => {
+            section.querySelectorAll('.calc-button').forEach((link, index) => {
+                if (link.dataset.decorated) return;
+                const title = link.textContent.trim();
+                const normalized = title.toLowerCase();
+                const symbol = symbols.find(([word]) => normalized.includes(word))?.[1] || '＋';
+                link.dataset.decorated = 'true';
+                link.dataset.search = title.toLocaleLowerCase();
+                link.replaceChildren();
+                const icon = document.createElement('span');
+                icon.className = 'chapter-card-icon';
+                icon.setAttribute('aria-hidden', 'true');
+                icon.textContent = symbol;
+                const content = document.createElement('span');
+                content.className = 'chapter-card-content';
+                const name = document.createElement('span');
+                name.className = 'chapter-card-name';
+                name.textContent = title;
+                const tag = document.createElement('span');
+                tag.className = 'chapter-card-tag';
+                tag.textContent = 'Formula · Practice';
+                const number = document.createElement('span');
+                number.className = 'chapter-card-number';
+                number.textContent = `CH ${String(index + 1).padStart(2, '0')}`;
+                content.append(name, tag);
+                link.append(icon, content, number);
+                link.addEventListener('click', () => rememberChapter(link));
+            });
         });
     }
 

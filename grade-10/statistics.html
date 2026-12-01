@@ -335,9 +335,12 @@
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/app.js" defer></script>
     <link rel="stylesheet" href="../assets/calculator-ui.css">
+    <meta name="description" content="Statistics Calculator with MMM: explore NCERT mathematics ideas, formulas and worked calculations on EMC.">
+    <meta name="theme-color" content="#963c29">
+    <link rel="icon" href="../data/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-    <a class="back-home" href="../main.html"><span aria-hidden="true">←</span> Back to home</a>
+    <a class="back-home" href="../calculators.html#grade-10">← Grade 10 chapters</a>
     <!-- Statistics Calculator -->
     <div class="container">
         <h1>Statistics Calculator</h1>
@@ -396,9 +399,9 @@
         <h2>Mean-Median-Mode Calculator</h2>
         <p>Enter two values, leave one blank, and click "Calculate".</p>
 
-        <input type="number" id="median" placeholder="Enter Median" step="any">
-        <input type="number" id="mean" placeholder="Enter Mean" step="any">
-        <input type="number" id="mode" placeholder="Enter Mode" step="any">
+        <input type="number" id="median" placeholder="Enter Median" step="any" inputmode="decimal">
+        <input type="number" id="mean" placeholder="Enter Mean" step="any" inputmode="decimal">
+        <input type="number" id="mode" placeholder="Enter Mode" step="any" inputmode="decimal">
         <button onclick="calculateMissing()">Calculate</button>
 
         <div id="mmm-steps"></div>
@@ -407,5 +410,14 @@
 
 
     <script src="../assets/chapters/grade-10/statistics.js" defer></script>
+
+    <aside class="board-focus" aria-labelledby="board-focus-title">
+        <h2 id="board-focus-title">Board exam focus</h2>
+        <p><strong>Key formulas:</strong> Grouped data: x̄ = Σfᵢxᵢ/Σfᵢ; median = l + [(N/2 − cf)/f]h; use the modal-class formula with adjacent frequencies.</p>
+        <h3>Common mistakes</h3>
+        <ul><li>Use the cumulative frequency before the median class</li><li>identify the correct median/modal class</li><li>keep class width and frequency units consistent.</li></ul>
+        <p><strong>Typical question types:</strong> Calculate mean, median or mode from a grouped frequency table and show substitutions.</p>
+        <p><strong>Question formats:</strong> practise 1-mark concept/formula questions, 2-mark direct applications, 3-mark multi-step working, and 5-mark extended applications or proofs where appropriate. These are formats, not chapter weightage; check the current CBSE sample paper for the session.</p>
+    </aside>
 </body>
 </html>
