@@ -344,6 +344,7 @@
         <div class="input-section">
             <button onclick="addRow()">Add Class Interval</button>
             <button onclick="clearTable()" style="background-color: #6c757d;">Clear All</button>
+            <button id="statistics-example" type="button">Worked example</button>
         </div>
 
         <table id="dataTable">
@@ -372,6 +373,13 @@
         <div id="meanResult" class="result" style="display: none;"></div>
         <div id="medianResult" class="result" style="display: none;"></div>
         <div id="modeResult" class="result" style="display: none;"></div>
+        <figure class="statistics-visual">
+            <svg id="statistics-histogram" viewBox="0 0 600 280" role="img" aria-labelledby="statistics-title statistics-description">
+                <title id="statistics-title">Grouped frequency histogram</title>
+                <desc id="statistics-description">A histogram of the entered class intervals and frequencies appears after a calculation.</desc>
+            </svg>
+            <figcaption id="statistics-caption">Enter grouped intervals and calculate a statistic to view their frequency histogram.</figcaption>
+        </figure>
 
         <div class="formula-section">
             <h2>Formulas</h2>

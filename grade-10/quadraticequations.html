@@ -247,9 +247,18 @@
                 <label for="c-input">c:</label>
                 <input id="c-input" type="number" value="0" step="any">
             </div>
-            <button id="solve-button">Solve and Analyze Roots</button>
+            <button id="solve-button" type="button">Solve and Analyze Roots</button>
+            <button id="quadratic-example" class="grade-tool-secondary" type="button">Worked example</button>
             <div id="error-message" class="error" style="display: none;"></div>
         </div>
+
+        <figure class="quadratic-visual">
+            <svg id="quadratic-graph" viewBox="0 0 560 300" role="img" aria-labelledby="quadraticGraphTitle quadraticGraphDescription">
+                <title id="quadraticGraphTitle">Quadratic function graph</title>
+                <desc id="quadraticGraphDescription">Graph of the entered quadratic, including its real roots and vertex when they exist.</desc>
+            </svg>
+            <figcaption id="quadratic-graph-caption">Enter coefficients and solve to plot the parabola.</figcaption>
+        </figure>
 
         <div id="solution-container" style="display: none;">
             <div id="solution-summary" class="result">

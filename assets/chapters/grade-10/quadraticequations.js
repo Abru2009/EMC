@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', function() {
             const quadraticSteps = document.getElementById('quadratic-steps');
             const factorizationSteps = document.getElementById('factorization-steps');
             const analyzeContent = document.getElementById('analyze-content');
+            const graph = document.getElementById('quadratic-graph');
+            let graphDescription = document.getElementById('quadraticGraphDescription');
+            const graphCaption = document.getElementById('quadratic-graph-caption');
 
             const quickTab = document.getElementById('quick-tab');
             const quadraticTab = document.getElementById('quadratic-tab');
@@ -59,14 +62,30 @@ document.addEventListener('DOMContentLoaded', function() {
             solveButton.addEventListener('click', function() {
                 solveQuadratic();
             });
+            document.getElementById('quadratic-example').addEventListener('click', function() {
+                aInput.value = '1';
+                bInput.value = '-5';
+                cInput.value = '6';
+                solveQuadratic();
+            });
+            let graphTimer;
+            [aInput, bInput, cInput].forEach(input => input.addEventListener('input', () => {
+                clearTimeout(graphTimer);
+                graphTimer = setTimeout(solveQuadratic, 140);
+            }));
 
             function solveQuadratic() {
                 errorMessage.style.display = 'none';
                 solutionContainer.style.display = 'none';
 
-                const a = parseFloat(aInput.value) || 0;
-                const b = parseFloat(bInput.value) || 0;
-                const c = parseFloat(cInput.value) || 0;
+                const rawValues = [aInput.value, bInput.value, cInput.value];
+                const values = rawValues.map(Number);
+                if (rawValues.some(value => value.trim() === '') || values.some(value => !Number.isFinite(value))) {
+                    errorMessage.textContent = 'Enter a finite number for each coefficient.';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+                const [a, b, c] = values;
 
                 if (a === 0) {
                     errorMessage.textContent = 'Coefficient a cannot be zero (would not be a quadratic equation)';
@@ -75,6 +94,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
 
                 const discriminant = b * b - 4 * a * c;
+                if (!Number.isFinite(discriminant)) {
+                    errorMessage.textContent = 'These coefficients are too large to calculate safely.';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
                 const solution = {
                     a: a,
                     b: b,
@@ -98,7 +122,62 @@ document.addEventListener('DOMContentLoaded', function() {
                     solution.factorizable = false;
                 }
 
+                if ([solution.x1, solution.x2, solution.realPart, solution.imaginaryPart].some(value => value !== undefined && !Number.isFinite(value))) {
+                    errorMessage.textContent = 'These coefficients are too large to calculate safely.';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
                 displaySolution(solution);
+                drawParabola(solution);
+            }
+
+            function drawParabola(solution) {
+                const width = 560, height = 300, left = 44, right = 18, top = 18, bottom = 38;
+                const { a, b, c, discriminant } = solution;
+                const vertexX = -b / (2 * a);
+                const roots = discriminant >= 0
+                    ? discriminant === 0 ? [vertexX] : [solution.x1, solution.x2]
+                    : [];
+                const points = [vertexX, ...roots];
+                let minX = Math.min(...points) - 4;
+                let maxX = Math.max(...points) + 4;
+                if (!Number.isFinite(minX) || !Number.isFinite(maxX) || maxX - minX > 1e9) {
+                    minX = -10;
+                    maxX = 10;
+                }
+                const samples = Array.from({ length: 81 }, (_, index) => {
+                    const x = minX + (maxX - minX) * index / 80;
+                    return { x, y: a * x * x + b * x + c };
+                }).filter(point => Number.isFinite(point.y));
+                const extent = Math.max(1, ...samples.map(point => Math.abs(point.y)));
+                const minY = -extent * 1.1, maxY = extent * 1.1;
+                const xPos = x => left + (x - minX) / (maxX - minX) * (width - left - right);
+                const yPos = y => top + (maxY - y) / (maxY - minY) * (height - top - bottom);
+                const ns = 'http://www.w3.org/2000/svg';
+                const element = (name, attributes, text) => {
+                    const node = document.createElementNS(ns, name);
+                    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
+                    if (text) node.textContent = text;
+                    return node;
+                };
+                graph.replaceChildren();
+                graph.append(
+                    element('title', { id: 'quadraticGraphTitle' }, 'Graph of the entered quadratic'),
+                    element('desc', { id: 'quadraticGraphDescription' }, '')
+                );
+                graphDescription = graph.querySelector('#quadraticGraphDescription');
+                graph.appendChild(element('line', { x1: left, y1: yPos(0), x2: width - right, y2: yPos(0), stroke: '#7890a5', 'stroke-width': 1.5 }));
+                graph.appendChild(element('line', { x1: xPos(0), y1: top, x2: xPos(0), y2: height - bottom, stroke: '#7890a5', 'stroke-width': 1.5 }));
+                const path = samples.map((point, index) => `${index ? 'L' : 'M'}${xPos(point.x).toFixed(2)},${yPos(point.y).toFixed(2)}`).join(' ');
+                graph.appendChild(element('path', { d: path, fill: 'none', stroke: '#bd6540', 'stroke-width': 3 }));
+                roots.forEach(root => graph.appendChild(element('circle', { cx: xPos(root), cy: yPos(0), r: 5, fill: '#315c7d' })));
+                graph.appendChild(element('circle', { cx: xPos(vertexX), cy: yPos(-discriminant / (4 * a)), r: 5, fill: '#963c29' }));
+                const description = roots.length
+                    ? `Parabola with vertex (${vertexX.toFixed(2)}, ${(-discriminant / (4 * a)).toFixed(2)}) and real roots ${roots.map(root => root.toFixed(2)).join(' and ')}.`
+                    : `Parabola with vertex (${vertexX.toFixed(2)}, ${(-discriminant / (4 * a)).toFixed(2)}); it has no real roots.`;
+                graphDescription.textContent = description;
+                graphCaption.textContent = description;
+                graph.setAttribute('aria-label', description);
             }
 
             function displaySolution(solution) {

@@ -3,6 +3,14 @@ document.addEventListener('DOMContentLoaded', function() {
             toggleSumFields();
             toggleDiffFields();
             calculateNthTerm();
+            document.getElementById('ap-example')?.addEventListener('click', function() {
+                document.getElementById('nth-unknown').value = 'an';
+                document.getElementById('nth-a').value = '2';
+                document.getElementById('nth-d').value = '3';
+                document.getElementById('nth-n').value = '10';
+                toggleNthTermFields();
+                calculateNthTerm();
+            });
         });
 
         function openTab(evt, tabName) {

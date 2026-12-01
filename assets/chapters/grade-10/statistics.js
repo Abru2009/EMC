@@ -1,4 +1,57 @@
 // Statistics Calculator Functions
+        function drawHistogram(markerValue, markerLabel) {
+            const svg = document.getElementById('statistics-histogram');
+            const caption = document.getElementById('statistics-caption');
+            const description = document.getElementById('statistics-description');
+            const rows = [...document.querySelectorAll('#tableBody tr')].map(row => ({
+                lower: Number(row.querySelector('.class-lower').value),
+                upper: Number(row.querySelector('.class-upper').value),
+                frequency: Number(row.querySelector('.frequency').value)
+            }));
+            if (!svg || !rows.length || rows.some(row => !Number.isFinite(row.lower) || !Number.isFinite(row.upper) || !Number.isFinite(row.frequency) || row.upper <= row.lower || row.frequency < 0)) return;
+            const low = Math.min(...rows.map(row => row.lower));
+            const high = Math.max(...rows.map(row => row.upper));
+            const maxFrequency = Math.max(1, ...rows.map(row => row.frequency));
+            const left = 44, right = 18, top = 20, bottom = 54, width = 600, height = 280;
+            const x = value => left + (value - low) / (high - low) * (width - left - right);
+            const y = value => height - bottom - value / maxFrequency * (height - top - bottom);
+            const ns = 'http://www.w3.org/2000/svg';
+            const make = (name, attrs, text) => {
+                const node = document.createElementNS(ns, name);
+                Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
+                if (text) node.textContent = text;
+                return node;
+            };
+            svg.replaceChildren();
+            svg.append(
+                make('title', { id: 'statistics-title' }, 'Grouped frequency histogram'),
+                make('desc', { id: 'statistics-description' }, '')
+            );
+            rows.forEach(row => {
+                svg.appendChild(make('rect', {
+                    x: x(row.lower) + 1,
+                    y: y(row.frequency),
+                    width: Math.max(1, x(row.upper) - x(row.lower) - 2),
+                    height: Math.max(0, height - bottom - y(row.frequency)),
+                    fill: '#bd6540',
+                    stroke: '#963c29',
+                    'stroke-width': 1
+                }));
+                svg.appendChild(make('text', { x: (x(row.lower) + x(row.upper)) / 2, y: height - 30, 'text-anchor': 'middle' }, `${row.lower}–${row.upper}`));
+            });
+            svg.appendChild(make('line', { x1: left, y1: height - bottom, x2: width - right, y2: height - bottom, stroke: '#7890a5', 'stroke-width': 2 }));
+            if (Number.isFinite(markerValue) && markerValue >= low && markerValue <= high) {
+                const markerX = x(markerValue);
+                svg.appendChild(make('line', { x1: markerX, y1: top, x2: markerX, y2: height - bottom, stroke: '#315c7d', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+                svg.appendChild(make('text', { x: markerX, y: top + 14, 'text-anchor': 'middle' }, `${markerLabel} ${markerValue.toFixed(2)}`));
+            }
+            const summary = `Histogram for ${rows.length} grouped intervals; frequencies range from zero to ${maxFrequency}.`;
+            description.textContent = summary;
+            caption.textContent = Number.isFinite(markerValue) && markerValue >= low && markerValue <= high
+                ? `${summary} Dashed line: ${markerLabel.toLowerCase()} ${markerValue.toFixed(2)}.`
+                : summary;
+        }
+
         function addRow() {
             const tableBody = document.getElementById('tableBody');
             const newRow = document.createElement('tr');
@@ -175,6 +228,7 @@
                     document.getElementById('meanResult').innerHTML = resultHTML;
                     document.getElementById('meanResult').style.display = 'block';
                     document.getElementById('errorMessage').style.display = allWidthsEqual ? 'none' : 'block';
+                    drawHistogram(mean, 'Mean');
                 } catch (error) {
                     document.getElementById('errorMessage').textContent = "An error occurred during calculation. Please check your inputs.";
                     console.error("Calculation error:", error);
@@ -282,6 +336,7 @@
                     document.getElementById('medianResult').innerHTML = resultHTML;
                     document.getElementById('medianResult').style.display = 'block';
                     document.getElementById('errorMessage').style.display = allWidthsEqual ? 'none' : 'block';
+                    drawHistogram(median, 'Median');
                 } catch (error) {
                     document.getElementById('errorMessage').textContent = "An error occurred during calculation. Please check your inputs.";
                     console.error("Calculation error:", error);
@@ -391,6 +446,7 @@
                     document.getElementById('modeResult').innerHTML = resultHTML;
                     document.getElementById('modeResult').style.display = 'block';
                     document.getElementById('errorMessage').style.display = (allWidthsEqual && denominator !== 0) ? 'none' : 'block';
+                    drawHistogram(mode, 'Mode');
                 } catch (error) {
                     document.getElementById('errorMessage').textContent = "An error occurred during calculation. Please check your inputs.";
                     console.error("Calculation error:", error);
@@ -477,4 +533,16 @@
         // Initial row for Statistics Calculator
         document.addEventListener('DOMContentLoaded', function() {
             addRow();
+            document.getElementById('statistics-example')?.addEventListener('click', function() {
+                const tableBody = document.getElementById('tableBody');
+                tableBody.replaceChildren();
+                [[0, 10, 2], [10, 20, 5], [20, 30, 3]].forEach(([lower, upper, frequency]) => {
+                    addRow();
+                    const row = tableBody.lastElementChild;
+                    row.querySelector('.class-lower').value = String(lower);
+                    row.querySelector('.class-upper').value = String(upper);
+                    row.querySelector('.frequency').value = String(frequency);
+                });
+                calculateMean();
+            });
         });
